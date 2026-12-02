@@ -12,7 +12,7 @@ struct LocalizedSearchTests {
       ("ru", "единорог", "круговая диаграмма"),
       ("tr", "pisi", "pasta grafik"),
    ])
-   func `finds built in emoji and symbols`(languageID: String, emojiQuery: String, symbolQuery: String) {
+   func findsBuiltInEmojiAndSymbols(languageID: String, emojiQuery: String, symbolQuery: String) {
       let emoji: [String: Emoji] = [
          "de": .rocket, "ja": .catFace, "ar": .rocket, "ru": .unicorn, "tr": .catFace,
       ]
@@ -23,7 +23,7 @@ struct LocalizedSearchTests {
    }
 
    @Test
-   func `distinguishes drizzle from heavy rain`() {
+   func distinguishesDrizzleFromHeavyRain() {
       let german = Locale(identifier: "de")
       #expect(SFSymbol.cloudDrizzle.matches(searchText: "niesel", locale: german))
       #expect(SFSymbol.cloudHeavyrain.matches(searchText: "niesel", locale: german) == false)
@@ -32,7 +32,7 @@ struct LocalizedSearchTests {
    }
 
    @Test
-   func `distinguishes arriving flights from departures`() {
+   func distinguishesArrivingFlightsFromDepartures() {
       let german = Locale(identifier: "de")
       #expect(SFSymbol.airplaneArrival.matches(searchText: "landung", locale: german))
       #expect(SFSymbol.airplaneDeparture.matches(searchText: "landung", locale: german) == false)
@@ -41,7 +41,19 @@ struct LocalizedSearchTests {
    }
 
    @Test
-   func `japanese queries can match inside A term`() {
+   func removesMisleadingRelatedTerms() {
+      let arabic = Locale(identifier: "ar")
+      let russian = Locale(identifier: "ru")
+      #expect(SFSymbol.airplaneArrival.matches(searchText: "وصول", locale: arabic))
+      #expect(SFSymbol.airplaneDeparture.matches(searchText: "وصول", locale: arabic) == false)
+      #expect(SFSymbol.airplaneArrival.matches(searchText: "посадка", locale: russian))
+      #expect(SFSymbol.airplaneDeparture.matches(searchText: "посадка", locale: russian) == false)
+      #expect(SFSymbol.chartPie.matches(searchText: "balkendiagramm", locale: Locale(identifier: "de")) == false)
+      #expect(SFSymbol.wifi.matches(searchText: "スマホ", locale: Locale(identifier: "ja")) == false)
+   }
+
+   @Test
+   func japaneseQueriesCanMatchInsideATerm() {
       let japanese = Locale(identifier: "ja")
       #expect(SFSymbol.chartPie.matches(searchText: "グラフ", locale: japanese))
       #expect(SFSymbol.chartPie.matches(searchText: "円ぐらふ", locale: japanese))
@@ -50,7 +62,7 @@ struct LocalizedSearchTests {
    }
 
    @Test
-   func `uses regional terms and inherits base entries`() {
+   func usesRegionalTermsAndInheritsBaseEntries() {
       let portugal = Locale(identifier: "pt-PT")
       let brazil = Locale(identifier: "pt-BR")
       #expect(Emoji.bus.matches(searchText: "autocarro", locale: portugal))
@@ -67,7 +79,7 @@ struct LocalizedSearchTests {
    }
 
    @Test
-   func `uses english when the language or entry is missing`() {
+   func usesEnglishWhenTheLanguageOrEntryIsMissing() {
       let danish = Locale(identifier: "da")
       let unsupported = Locale(identifier: "eo")
       #expect(Emoji.flagAlandIslands.matches(searchText: "aland", locale: danish))
@@ -76,7 +88,7 @@ struct LocalizedSearchTests {
    }
 
    @Test
-   func `english and turkish casing work together`() {
+   func englishAndTurkishCasingWorkTogether() {
       let turkish = Locale(identifier: "tr-TR")
       #expect(SFSymbol.location.matches(searchText: "KONUM", locale: turkish))
       #expect(SFSymbol.lightbulb.matches(searchText: "IŞIK", locale: turkish))
@@ -84,7 +96,7 @@ struct LocalizedSearchTests {
    }
 
    @Test
-   func `keyword file loads only when needed and is reused`() {
+   func keywordFileLoadsOnlyWhenNeededAndIsReused() {
       let kannada = Locale(identifier: "kn")
       let regional = Locale(identifier: "kn-IN")
       #expect(SearchKeywords.loadCount(ofFile: "kn") == 0)
@@ -97,7 +109,7 @@ struct LocalizedSearchTests {
    }
 
    @Test
-   func `locale identifiers select the expected parent chains`() {
+   func localeIdentifiersSelectTheExpectedParentChains() {
       let available = SearchKeywords.availableFiles
       #expect(
          SearchKeywords.chain(for: Locale(identifier: "es-US"), available: available) == ["es", "es_419", "es_US"])
@@ -110,7 +122,7 @@ struct LocalizedSearchTests {
    }
 
    @Test
-   func `contains every planned keyword file`() {
+   func containsEveryPlannedKeywordFile() {
       let expected: Set = [
          "ar", "bg", "bn", "ca", "cs", "da", "de", "el", "en", "en_AU", "en_CA", "en_GB", "en_IN", "en_PH",
          "es", "es_419", "es_US", "fi", "fr", "fr_CA", "gu", "he", "hi", "hr", "hu", "id", "it", "ja", "kk", "kn",

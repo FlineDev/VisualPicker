@@ -10,9 +10,7 @@ struct SearchTests {
       let searchTerms: [String]
       var localizedTerms: [String: [String]] = [:]
 
-      var view: some View {
-         Text(verbatim: self.id)
-      }
+      var view: some View { Text(verbatim: self.id) }
 
       func searchTerms(for locale: Locale) -> [String] {
          self.searchTerms + (self.localizedTerms[locale.language.languageCode?.identifier ?? ""] ?? [])
@@ -24,32 +22,32 @@ struct SearchTests {
    let cafe = Fruit(id: "☕", searchTerms: ["Café", "drink"])
 
    @Test(arguments: ["", " ", "\n\t "])
-   func `blank search text matches everything`(searchText: String) {
+   func blankSearchTextMatchesEverything(searchText: String) {
       #expect(self.apple.matches(searchText: searchText, locale: self.english))
    }
 
    @Test
-   func `word prefix matches`() {
+   func wordPrefixMatches() {
       #expect(self.apple.matches(searchText: "app", locale: self.english))
       #expect(self.apple.matches(searchText: "fruit", locale: self.english))
       #expect(!self.apple.matches(searchText: "pple", locale: self.english))
    }
 
    @Test
-   func `every word must match`() {
+   func everyWordMustMatch() {
       #expect(self.apple.matches(searchText: "red app", locale: self.english))
       #expect(!self.apple.matches(searchText: "red banana", locale: self.english))
    }
 
    @Test
-   func `case diacritics and width are ignored`() {
+   func caseDiacriticsAndWidthAreIgnored() {
       #expect(self.cafe.matches(searchText: "CAFE", locale: self.english))
       #expect(self.cafe.matches(searchText: "café", locale: self.english))
       #expect(self.cafe.matches(searchText: "ｃａｆｅ", locale: self.english))
    }
 
    @Test
-   func `english terms with capital I are found in turkish`() {
+   func englishTermsWithCapitalIAreFoundInTurkish() {
       let turkish = Locale(identifier: "tr")
       let ufo = Fruit(id: "🛸", searchTerms: ["UFO", "Ice"])
       #expect(ufo.matches(searchText: "ice", locale: turkish))
@@ -58,25 +56,25 @@ struct SearchTests {
    }
 
    @Test
-   func `extra spaces between words are ignored`() {
+   func extraSpacesBetweenWordsAreIgnored() {
       #expect(self.apple.matches(searchText: "  red   apple ", locale: self.english))
    }
 
    @Test
-   func `locale specific terms are searched`() {
+   func localeSpecificTermsAreSearched() {
       #expect(self.apple.matches(searchText: "apf", locale: Locale(identifier: "de")))
       #expect(!self.apple.matches(searchText: "apf", locale: self.english))
    }
 
    @Test
-   func `filtered keeps order and matching options`() {
+   func filteredKeepsOrderAndMatchingOptions() {
       let results = [self.cafe, self.apple].filtered(by: "r", locale: self.english)
       #expect(results.map(\.id) == ["🍎"])
       #expect([self.cafe, self.apple].filtered(by: "", locale: self.english).map(\.id) == ["☕", "🍎"])
    }
 
    @Test
-   func `custom options keep prefix matching`() {
+   func customOptionsKeepPrefixMatching() {
       let cat = Fruit(id: "猫", searchTerms: ["黒猫", "ネコ"])
       let japanese = Locale(identifier: "ja")
       #expect(cat.matches(searchText: "黒", locale: japanese))
