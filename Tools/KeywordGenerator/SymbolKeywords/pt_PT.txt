@@ -1,0 +1,6 @@
+candybarphone: telemóvel com teclas
+earbuds: auriculares intra-auriculares, auscultadores pequenos
+heart.text.clipboard: processo clínico, ficha clínica
+iphone: telemóvel, telemóvel inteligente
+ipad: táblete, tablet
+wifi.router: router sem fios, ponto de acesso

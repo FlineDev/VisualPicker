@@ -1,0 +1,4 @@
+candybarphone: celular con teclas
+iphone: celular, celular inteligente
+display: pantalla, monitor
+qrcode: código QR, código de respuesta rápida

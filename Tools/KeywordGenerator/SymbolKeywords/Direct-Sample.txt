@@ -19,6 +19,7 @@ cloud.heavyrain | Starkregen, Platzregen, Wolkenbruch | 大雨, 豪雨, 土砂�
 cloud.moon | bewölkte Nacht, Nachtwetter, Mond hinter Wolken | 曇りの夜, 夜の曇り, 月と雲 | ليلة غائمة, قمر وراء السحب | बादलों भरी रात, चाँद और बादल | облачная ночь, луна за облаками | bulutlu gece, ay ve bulut
 cpu | Prozessor, Rechenkern, Mikrochip | CPU, プロセッサ, 中央処理装置 | معالج, وحدة المعالجة المركزية, شريحة | प्रोसेसर, केंद्रीय प्रसंस्करण इकाई, चिप | процессор, центральный процессор, микросхема | işlemci, merkezi işlem birimi, yonga
 cross | Kreuz, Hilfe, Verbandskasten | 十字, 救護, 応急処置 | صليب, علامة زائد, إسعافات | क्रॉस, धन चिह्न, प्राथमिक उपचार | крест, медпомощь, аптечка | haç, artı, ilk yardım
+cube | Würfel, Kubus | 立方体, キューブ | مكعب, مجسم | घन, घनाकार | куб, кубик | küp, kübik
 display | Bildschirm, Monitor, Anzeige | ディスプレイ, 画面, モニター | شاشة, شاشة عرض | स्क्रीन, मॉनिटर, प्रदर्शक | экран, монитор, дисплей | ekran, monitör, görüntü
 doc.append | Dokument ergänzen, anfügen, hinzufügen | 文書へ追加, 追記, 挿入 | إلحاق بمستند, إضافة إلى ملف | दस्तावेज़ में जोड़ें, संलग्न करें | дополнить документ, добавить в файл | belgeye ekle, iliştir
 doc.plaintext | Klartext, reine Textdatei, unformatiert | プレーンテキスト, 書式なし, テキストファイル | نص عادي, نص بلا تنسيق | सादा पाठ, बिना स्वरूप का पाठ | простой текст, без форматирования | düz metin, biçimsiz metin

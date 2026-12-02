@@ -19,6 +19,7 @@ cloud.heavyrain | acquazzone, nubifragio | liūtis | stortregen, plensbui | styr
 cloud.moon | notte nuvolosa | debesuota naktis | bewolkte nacht | overskyet natt | pochmurna noc | noite nublada | noapte înnorată | zamračená noc | oblačna noč | molnig natt
 cpu | processore | procesorius | processor | prosessor | procesor | processador | procesor | procesor | procesor | processor
 cross | croce | kryžius | kruis | kors | krzyż | cruz | cruce | kríž | križ | kors
+cube | cubo | kubas | kubus | kube | sześcian, kostka | cubo | cub | kocka | kocka | kub
 display | schermo, monitor | ekranas, monitorius | scherm, monitor | skjerm, monitor | ekran, monitor | tela, monitor, ecrã | ecran, monitor | obrazovka, monitor | zaslon, monitor | skärm, bildskärm
 doc.append | aggiungi al documento | pridėti prie dokumento | aan document toevoegen | legg til i dokument | dołącz do dokumentu | anexar ao documento | adaugă la document | pridať do dokumentu | dodaj v dokument | lägg till i dokument
 doc.plaintext | testo semplice | paprastasis tekstas | platte tekst | ren tekst | zwykły tekst | texto simples | text simplu | obyčajný text | golo besedilo | oformaterad text

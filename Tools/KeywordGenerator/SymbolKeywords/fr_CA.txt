@@ -1,0 +1,3 @@
+candybarphone: cellulaire à touches
+iphone: cellulaire, téléphone intelligent
+wifi.router: routeur sans fil, borne Wi-Fi

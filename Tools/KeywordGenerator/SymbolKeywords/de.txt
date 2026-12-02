@@ -1,0 +1,7 @@
+airplane.arrival: Ankunft, Landung, landen
+airplane.departure: Abflug, Abheben, Start
+battery.100: voll geladen, Akkustand, Ladezustand
+bell.slash: stumm, stummschalten, Ruhemodus, ohne Ton
+lock.open: entsperrt, aufschließen, Entriegelung
+paperplane: Nachricht verschicken
+wifi: WLAN, Funknetz, drahtloses Netzwerk, Funkverbindung, WLAN-Hotspot

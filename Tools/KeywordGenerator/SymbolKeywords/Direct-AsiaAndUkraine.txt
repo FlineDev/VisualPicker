@@ -19,6 +19,7 @@ cloud.heavyrain | גשם כבד | hujan lebat | нөсер жаңбыр | 폭우
 cloud.moon | לילה מעונן | malam berawan | бұлтты түн | 흐린 밤 | malam berawan | คืนที่มีเมฆ | хмарна ніч | đêm nhiều mây | 多云夜晚, 云遮月 | 多雲夜晚, 雲遮月
 cpu | מעבד | prosesor | процессор | 프로세서, 중앙처리장치 | pemproses | หน่วยประมวลผล | процесор | bộ xử lý | 处理器, 中央处理器 | 處理器, 中央處理器
 cross | צלב, סימן פלוס | salib, tanda tambah | айқыш, қосу белгісі | 십자, 십자가 | salib, tanda tambah | กากบาท, เครื่องหมายบวก | хрест, плюс | dấu thập, chữ thập | 十字, 十字形 | 十字, 十字形
+cube | קובייה | kubus | текше | 정육면체, 큐브 | kubus | ลูกบาศก์ | куб | hình lập phương | 立方体, 方块 | 立方體, 方塊
 display | מסך, צג | layar, monitor | экран, монитор | 화면, 모니터 | skrin, monitor | หน้าจอ, จอภาพ | екран, монітор | màn hình | 屏幕, 显示器 | 螢幕, 顯示器
 doc.append | הוספה למסמך | tambahkan ke dokumen | құжатқа қосу | 문서에 추가 | tambah pada dokumen | เพิ่มลงในเอกสาร | додати до документа | thêm vào tài liệu | 追加文档, 添加到文档 | 附加文件, 加入文件
 doc.plaintext | טקסט פשוט | teks polos | пішімделмеген мәтін | 일반 텍스트 | teks biasa | ข้อความล้วน | простий текст | văn bản thuần túy | 纯文本, 无格式文本 | 純文字, 無格式文字

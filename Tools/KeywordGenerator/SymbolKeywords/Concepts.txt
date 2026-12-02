@@ -74,7 +74,7 @@ cpu: - @💻
 creditcard: 💳 @💵
 cross: - @➕ @🏥
 crown: 👑
-cube: 🧊 @🎲
+cube: -
 cup.and.saucer: ☕ @🍵
 desktopcomputer: 🖥️ @⌨️
 diamond: 💎 @♦️
@@ -95,7 +95,7 @@ envelope.badge: - @✉️ @📩
 equal.circle: 🟰
 exclamationmark.triangle: ⚠️ @❗
 eye: 👁️ 👀
-eye.slash: - @🙈
+eye.slash: -
 face.dashed: - @🙂
 faceid: - @🙂
 face.smiling: 🙂 😃
@@ -233,7 +233,7 @@ wallet.bifold: - @💳 @💵
 wand.and.stars: 🪄 @✨
 waveform: - @🎵 @🎙️
 wifi: 🛜
-wifi.router: - 🛜
+wifi.router: - @🛜
 wind: 💨 🌬️
 wrench: 🔧 @🛠️
 xmark: ❌ ✖️

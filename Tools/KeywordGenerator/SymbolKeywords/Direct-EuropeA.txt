@@ -19,6 +19,7 @@ cloud.heavyrain | порой | aiguat | liják | skybrud | καταρρακτώ�
 cloud.moon | облачна нощ | nit ennuvolada | zatažená noc | overskyet nat | συννεφιασμένη νύχτα | noche nublada | pilvinen yö | nuit nuageuse | oblačna noć | felhős éjszaka
 cpu | процесор | processador | procesor | processor | επεξεργαστής | procesador | suoritin | processeur | procesor | processzor
 cross | кръст | creu | kříž | kors | σταυρός | cruz | risti | croix | križ | kereszt
+cube | куб | cub | krychle | terning, kube | κύβος | cubo | kuutio | cube | kocka | kocka
 display | екран, монитор | pantalla, monitor | obrazovka, monitor | skærm, monitor | οθόνη | pantalla, monitor | näyttö | écran, moniteur | zaslon, monitor | kijelző, monitor
 doc.append | добавяне към документ | afegir al document | připojit k dokumentu | føj til dokument | προσθήκη στο έγγραφο | añadir al documento | lisää asiakirjaan | ajouter au document | dodaj u dokument | hozzáfűzés a dokumentumhoz
 doc.plaintext | обикновен текст | text sense format | prostý text | almindelig tekst | απλό κείμενο | texto sin formato | pelkkä teksti | texte brut | običan tekst | egyszerű szöveg

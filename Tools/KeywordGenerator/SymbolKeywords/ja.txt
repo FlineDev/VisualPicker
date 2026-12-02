@@ -1,0 +1,6 @@
+airplane.arrival: 到着, 着陸, 到着便
+airplane.departure: 出発, 離陸, 出発便
+battery.100: 満充電, 充電済み, 充電残量
+bell.slash: 消音, ミュート, 通知オフ
+lock.open: ロック解除, 解錠, 開錠
+wifi: 無線LAN, 無線通信, ワイファイ, Wi-Fi
