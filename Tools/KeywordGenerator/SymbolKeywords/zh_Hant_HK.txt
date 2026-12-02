@@ -1,0 +1,4 @@
+candybarphone: 按鍵手提電話, 按鍵手機
+iphone: 智能電話, 智能手機, 手提電話
+qrcode: 二維碼, 二維條碼, QR碼
+wifi.router: 無線路由器, 路由器, 無線網絡

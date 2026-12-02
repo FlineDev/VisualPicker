@@ -177,10 +177,15 @@ struct Generator {
    /// The annotations of a CLDR locale (without its parents), from `annotations` and `annotationsDerived`.
    private func annotations(for localeID: String) throws -> Annotations {
       var annotations = Annotations()
+      var foundFile = false
       for folder in ["annotations", "annotationsDerived"] {
          let url = self.cldrFolder.appending(path: "\(folder)/\(localeID).xml")
          guard FileManager.default.fileExists(atPath: url.path(percentEncoded: false)) else { continue }
          try annotations.read(url)
+         foundFile = true
+      }
+      guard foundFile || localeID == "en_PH" else {
+         throw DataError(lines: ["CLDR annotations are missing for \(localeID)"])
       }
       return annotations
    }
