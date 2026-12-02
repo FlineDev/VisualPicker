@@ -76,7 +76,7 @@ struct Generator {
       var resolvedAnnotations: [String: Annotations] = [:]
       var resolvedEmoji: [String: [String: [String]]] = [:]
       var resolvedSymbols: [String: [String: [String]]] = [:]
-      var resolvedExtras: [String: [String: [String]]] = [:]
+      var resolvedLabels: [String: [String: [String]]] = [:]
       var report: [(id: String, plain: Int, bundled: Int, symbols: Int, emoji: Int)] = []
       var problems: [String] = []
       var output: [String: Data] = [:]
@@ -103,20 +103,23 @@ struct Generator {
          let symbolFile = self.symbolKeywordsFolder.appending(path: "\(language.id).txt")
          let parentID = language.parent ?? ""
          let ownExtra = try Self.readSymbolKeywords(at: symbolFile, problems: &problems, knownNames: knownNames)
-         let extra = (resolvedExtras[parentID] ?? [:]).merging(ownExtra) { _, specific in specific }
-         resolvedExtras[language.id] = extra
-         let direct = (translations[parentID] ?? [:]).merging(translations[language.id] ?? [:]) { _, specific in specific }
+         let labelsByName = (resolvedLabels[parentID] ?? [:])
+            .merging(translations[language.id] ?? [:]) { _, localized in localized }
+            .merging(ownExtra) { inherited, specific in
+               language.parent == nil ? inherited + specific : specific
+            }
+         resolvedLabels[language.id] = labelsByName
+
          for name in symbolNames {
             let keys = concepts[name, default: []]
-            let labels = (direct[name] ?? []) + (extra[name] ?? [])
-            let related = keys.filter { $0 != "-" }.flatMap { annotations.terms(for: $0) }
-            let hasDirectMatch = !labels.isEmpty || keys.first.map { !$0.isEmpty && $0 != "-" && !annotations.terms(for: $0).isEmpty } == true
-            guard hasDirectMatch else {
+            let labels = labelsByName[name, default: []]
+            let conceptTerms = keys.map { $0 == "-" ? [] : annotations.terms(for: $0) }
+            guard !labels.isEmpty || conceptTerms.first?.isEmpty == false else {
                problems.append("\(language.id): \(name) has no direct localized keyword")
                continue
             }
             var seen: Set<String> = []
-            symbolEntries[name] = (labels + related).filter { seen.insert($0.lowercased()).inserted }
+            symbolEntries[name] = (labels + conceptTerms.joined()).filter { seen.insert($0.lowercased()).inserted }
          }
          resolvedSymbols[language.id] = symbolEntries
 
