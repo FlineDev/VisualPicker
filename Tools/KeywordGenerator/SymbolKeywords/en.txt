@@ -1,0 +1,239 @@
+# Search keywords for the SF Symbols, English. One line per symbol: name: keyword, keyword, …
+airplane: airplane, plane, aircraft, flight, fly, travel, trip, vacation, airport, jet
+airplane.arrival: arrival, landing, land, arrive, airport, plane, flight, travel, destination
+airplane.departure: departure, takeoff, depart, leave, airport, plane, flight, travel
+alarm: alarm, alarm clock, wake up, morning, clock, time, reminder, ring, alert
+alt: alt key, option key, alternative, modifier, keyboard, shortcut, key
+ant: ant, insect, bug, colony, small, nature, worker, crawl
+apple.intelligence: artificial intelligence, AI, smart, assistant, machine learning, magic, generate
+apple.logo: Apple, logo, brand, company, Mac, technology
+applewatch: smartwatch, watch, wrist, wearable, fitness, time, device
+archivebox: archive, box, storage, store, keep, old, backup, files
+arrow.down: arrow, down, downward, below, descend, lower, decrease, download
+arrow.down.circle: arrow, down, circle, download, button, descend, below
+arrow.down.square: arrow, down, square, download, button, descend, below
+arrow.left: arrow, left, back, previous, return, west, direction
+arrow.left.circle: arrow, left, circle, back, previous, return, button
+arrow.left.square: arrow, left, square, back, previous, return, button
+arrow.right: arrow, right, next, forward, continue, east, direction
+arrow.right.circle: arrow, right, circle, next, forward, continue, button
+arrow.right.square: arrow, right, square, next, forward, continue, button
+arrow.up: arrow, up, upward, above, rise, increase, upload
+arrow.up.arrow.down: arrows, up, down, sort, order, swap, switch, exchange
+arrow.up.circle: arrow, up, circle, upload, rise, button, top
+arrow.up.square: arrow, up, square, upload, share, rise, button
+asterisk.circle: asterisk, star, required, important, note, footnote, circle
+at.badge.minus: at sign, email, address, contact, remove, minus, unsubscribe
+at.badge.plus: at sign, email, address, contact, add, plus, subscribe, new
+at.circle: at sign, email, address, contact, mention, username, circle
+atom: atom, science, physics, chemistry, nuclear, energy, electron, molecule
+bag: bag, shopping, shop, store, buy, purchase, handbag, groceries
+bandage: bandage, band-aid, plaster, injury, wound, first aid, health, heal
+barcode: barcode, scan, product, price, code, inventory, shop, label
+battery.100: battery, full, charged, power, energy, charge, electricity
+bed.double: bed, sleep, bedroom, night, hotel, rest, nap, stay
+bell: bell, notification, alert, reminder, ring, alarm, sound
+bell.badge: bell, notification, new, unread, alert, badge, update
+bell.slash: bell, mute, silent, quiet, no notifications, do not disturb, off
+bin.xmark: bin, trash, delete, discard, waste, garbage, remove
+birthday.cake: cake, birthday, party, celebration, anniversary, dessert, candles
+book: book, read, reading, library, novel, story, literature, study
+book.circle: book, read, reading, library, study, learn, circle
+bookmark: bookmark, save, favorite, mark, remember, later, reading list
+brain: brain, mind, think, thought, smart, intelligence, memory, idea
+briefcase: briefcase, work, job, office, business, career, professional
+bubble.left: speech bubble, chat, message, talk, conversation, comment, reply
+bubble.middle.bottom: speech bubble, chat, message, talk, comment, say
+bubble.right: speech bubble, chat, message, talk, conversation, send, reply
+building.columns: bank, museum, government, institution, columns, court, building, finance
+calendar: calendar, date, day, schedule, month, plan, event, agenda
+calendar.badge.clock: calendar, time, appointment, schedule, meeting, reminder, deadline
+calendar.badge.exclamationmark: calendar, deadline, urgent, important, due date, overdue, warning
+camera: camera, photo, picture, photography, snapshot, shoot, capture
+candybarphone: phone, cell phone, mobile phone, old phone, keypad, call
+car: car, auto, automobile, vehicle, drive, ride, road, traffic
+cart: shopping cart, cart, shop, buy, store, checkout, groceries
+chart.bar: bar chart, chart, graph, statistics, data, analytics, report
+chart.pie: pie chart, chart, graph, statistics, share, percentage, analytics
+checkmark: checkmark, check, done, complete, yes, correct, ok, confirm
+checkmark.circle: checkmark, check, done, complete, success, yes, circle
+checkmark.square: checkmark, check, checkbox, done, task, todo, complete
+clock: clock, time, hour, watch, schedule, wait, minute
+cloud: cloud, cloudy, weather, sky, overcast, storage
+cloud.bolt: thunderstorm, lightning, thunder, storm, cloud, weather
+cloud.drizzle: drizzle, light rain, rain, cloud, weather, wet
+cloud.fog: fog, mist, haze, foggy, cloud, weather
+cloud.hail: hail, hailstorm, ice, storm, cloud, weather
+cloud.heavyrain: heavy rain, downpour, rain, storm, cloud, weather
+cloud.moon: cloud, moon, night, partly cloudy, evening, weather
+cloud.rain: rain, rainy, shower, cloud, weather, wet, umbrella
+cloud.snow: snow, snowfall, winter, cold, cloud, weather
+cloud.sun: partly sunny, partly cloudy, sun, cloud, weather, day
+cpu: processor, CPU, chip, computer, hardware, performance
+creditcard: credit card, card, pay, payment, bank, money, purchase
+cross: cross, church, religion, faith, christian, God, pray
+crown: crown, king, queen, royal, prince, winner, best, premium
+cube: cube, box, 3D, shape, block, object
+cup.and.saucer: cup, coffee, tea, drink, café, break, hot drink, breakfast
+desktopcomputer: desktop computer, computer, PC, iMac, monitor, office, work
+diamond: diamond, gem, jewel, precious, luxury, premium, valuable
+dice: dice, game, board game, chance, luck, random, gamble, play
+display: display, screen, monitor, computer, external display
+doc: document, file, page, paper, doc
+doc.append: document, file, append, add, page, paper, new
+doc.on.clipboard: clipboard, copy, paste, document, file, duplicate
+doc.plaintext: document, text, plain text, file, page, note
+doc.richtext: document, rich text, formatted, text, file, page
+doc.text: document, text, file, page, paper, report, letter
+dollarsign.circle: dollar, money, price, cost, pay, cash, currency, finance
+drop: drop, water, liquid, drink, rain, hydration, wet
+ear: ear, hear, listen, hearing, sound, audio, noise
+earbuds: earbuds, earphones, headphones, AirPods, music, listen, audio
+envelope: envelope, mail, email, letter, post, message, inbox
+envelope.badge: envelope, mail, new mail, unread, email, notification, inbox
+equal.circle: equals, equal sign, same, math, result, calculate, balance
+exclamationmark.triangle: warning, caution, danger, alert, attention, error, problem
+eye: eye, see, view, look, visible, show, vision, watch
+eye.slash: eye, hide, hidden, invisible, private, not visible
+face.dashed: face, empty, unknown, anonymous, outline, placeholder
+faceid: Face ID, face recognition, unlock, security, biometric, authentication
+face.smiling: smiling face, smile, happy, joy, good mood, emoji, fun
+figure.stand: person, standing, stand, human, body, posture, figure
+figure.walk: walking, walk, person, steps, exercise, pedestrian, hike
+film: film, movie, cinema, video, reel
+fire.extinguisher: fire extinguisher, fire, emergency, safety, extinguish, firefighter
+flag: flag, country, nation, report, mark, goal, banner
+flame: flame, fire, hot, burn, heat, trending, spicy
+flashlight.on.fill: flashlight, torch, light, lamp, dark, beam
+folder: folder, files, directory, documents, organize, storage
+folder.badge.plus: folder, new folder, add, create, plus, files
+fork.knife: fork, knife, food, eat, restaurant, meal, dinner, lunch
+forward: forward, fast forward, skip, next, ahead
+gamecontroller: game controller, gaming, video games, play, console, gamepad, joystick
+gauge: gauge, speedometer, speed, meter, measure, performance, level
+gear: gear, settings, preferences, options, configure, cog, setup
+gift: gift, present, surprise, birthday, Christmas, give, reward
+globe: globe, world, earth, international, language, internet, planet, travel
+graduationcap: graduation cap, school, education, university, college, student, learn, degree
+hammer: hammer, tool, build, construction, repair, DIY, nail
+hand.raised: raised hand, stop, hello, wave, question, volunteer, attention
+hands.clap: clapping, applause, bravo, celebrate, congratulations, hands, praise
+headphones: headphones, music, listen, audio, headset, podcast
+heart: heart, love, like, favorite, romance, care, valentine
+heart.text.clipboard: medical record, health, clipboard, heart, checkup, notes, medical
+hourglass: hourglass, time, wait, waiting, loading, timer, sand
+house: house, home, building, residence, live, apartment, family
+icloud: iCloud, cloud, sync, backup, online, storage
+infinity: infinity, forever, endless, unlimited, loop, eternal
+ipad: iPad, tablet, device, screen, touch
+iphone: iPhone, smartphone, phone, mobile, cell phone, device
+key: key, password, unlock, lock, access, security, home
+keyboard: keyboard, type, typing, keys, input, write, computer
+laptopcomputer: laptop, notebook, computer, portable, MacBook, work
+laser.burst: laser, burst, beam, explosion, flash, sci-fi, energy
+leaf: leaf, nature, plant, eco, green, environment, organic, vegan
+lifepreserver: lifebuoy, life preserver, help, support, rescue, safety, swim
+lightbulb: light bulb, idea, tip, hint, inspiration, light, think
+link: link, URL, chain, connect, connection, web address, hyperlink
+list.bullet: list, bullet list, items, todo, tasks, checklist, menu
+location: location, navigation, GPS, position, direction, map, arrow
+location.circle: location, navigation, GPS, position, map, current location, circle
+lock: lock, locked, secure, security, private, password, protect
+lock.open: lock, unlocked, open, unlock, access, insecure
+macbook: MacBook, laptop, notebook, computer, Mac, portable
+magnifyingglass: magnifying glass, search, find, look up, zoom, explore
+mail: mail, email, letter, envelope, inbox, message
+mail.stack: mail, emails, letters, stack, inbox, many messages
+map: map, navigation, directions, route, travel, city, explore
+medal: medal, award, prize, winner, achievement, first place, sport
+megaphone: megaphone, announcement, loud, shout, marketing, news, broadcast
+memories: memories, photos, moments, past, flashback, nostalgia, album
+menubar.rectangle: menu bar, menu, window, interface, bar, app
+message: message, chat, text message, SMS, conversation, talk
+mic: microphone, mic, record, voice, speak, sing, audio
+microbe: microbe, germ, virus, bacteria, infection, sick, illness, biology
+minus.circle: minus, subtract, remove, delete, less, reduce, circle
+moon: moon, night, sleep, dark mode, evening, crescent, bedtime
+moon.stars: moon, stars, night, sky, dream, sleep, evening
+music.note: music, music note, song, melody, tune, sound
+network: network, connection, nodes, internet, web, connected
+newspaper: newspaper, news, article, press, read, magazine, headline
+number: number, hashtag, hash, pound sign, digit, count
+opticaldisc: disc, CD, DVD, Blu-ray, media, music, data
+paintbrush: paintbrush, brush, paint, art, draw, color, design, painting
+paintpalette: palette, paint, colors, art, artist, painting, creative, design
+paperclip: paperclip, attachment, attach, clip, document, office
+paperplane: paper plane, send, message, submit, share, deliver
+parkingsign: parking, park, car, parking lot, garage, sign, traffic
+pawprint: paw print, paw, pet, dog, cat, animal, track
+pencil: pencil, edit, write, draw, note, sketch, change
+person: person, user, account, profile, me, contact, human
+person.2: people, two people, friends, couple, contacts, group, share
+person.3: group, people, team, family, community, crowd, friends
+person.circle: person, profile, account, user, avatar, contact, circle
+phone: phone, call, telephone, ring, contact, talk
+phone.arrow.up.right: outgoing call, phone, call, dial, telephone, contact
+pills: pills, medicine, medication, pharmacy, drugs, health, vitamins, tablet
+pin: pin, location, place, map, pushpin, attach, mark
+play: play, start, video, music, media, begin, resume
+plus: plus, add, new, create, more, increase
+plus.circle: plus, add, new, create, more, circle
+popcorn: popcorn, movie, cinema, snack, film, entertainment, show
+printer: printer, print, paper, document, office
+puzzlepiece: puzzle, jigsaw, piece, game, solution, extension, plugin
+qrcode: QR code, code, scan, link, ticket, payment
+questionmark: question mark, question, help, unknown, why, what, ask
+questionmark.circle: question mark, question, help, support, FAQ, info, circle
+quote.bubble: quote, quotation, citation, speech, saying, testimonial
+rainbow: rainbow, colors, colorful, weather, pride, hope, sky
+rectangle: rectangle, shape, box, frame, form, outline
+rectangle.stack: stack, cards, collection, layers, multiple, deck, pile
+rosette: rosette, award, badge, ribbon, prize, achievement, certificate
+ruler: ruler, measure, length, size, distance, centimeter, inch
+safari: Safari, compass, browser, web, internet, explore, navigation
+scale.3d: 3D, scale, axis, dimensions, size, transform, model
+scissors: scissors, cut, crop, trim, haircut, craft
+scroll: scroll, document, history, ancient, paper, manuscript, certificate
+server.rack: server, data center, hosting, rack, backend, database, network
+shield: shield, protection, protect, security, safe, defense, guard
+shield.slash: shield, unprotected, insecure, vulnerable, no protection, risk
+shippingbox: package, parcel, box, delivery, shipping, order, moving
+shower: shower, bathroom, wash, clean, water, hygiene, bath
+signature: signature, sign, autograph, contract, handwriting, approve
+sleep: sleep, bed, rest, night, nap, bedtime, tired
+slider.horizontal.3: sliders, settings, adjust, controls, filter, equalizer, options
+sparkles: sparkles, magic, new, shine, special, clean, glitter, stars
+speaker: speaker, sound, volume, audio, loud, music
+sportscourt: sports court, sports, field, game, match, team, court
+star: star, favorite, rating, top, best, highlight, special
+star.circle: star, favorite, rating, best, special, circle
+stethoscope: stethoscope, doctor, medical, health, checkup, hospital, physician
+stopwatch: stopwatch, timer, time, race, speed, sport, lap
+suitcase: suitcase, luggage, travel, trip, vacation, holiday, packing
+sun.max: sun, sunny, summer, day, light, bright, heat, weather
+sunrise: sunrise, morning, dawn, sun, early, day
+sunset: sunset, evening, dusk, sun, twilight
+tag: tag, label, price tag, price, category, sale, discount
+target: target, goal, aim, focus, objective, bullseye, accuracy
+terminal: terminal, command line, console, code, developer, shell, programming
+thermometer: thermometer, temperature, fever, hot, cold, weather, heat
+ticket: ticket, admission, event, concert, cinema, entry, pass
+timer: timer, countdown, time, stopwatch, cooking, minutes
+tornado: tornado, storm, hurricane, cyclone, wind, disaster, weather
+touchid: Touch ID, fingerprint, unlock, security, biometric, authentication
+trash: trash, delete, garbage, bin, waste, remove, discard
+tray: tray, inbox, box, files, storage, archive
+trophy: trophy, cup, winner, champion, award, victory, prize, achievement
+tv: television, TV, screen, watch, show, series, movie
+umbrella: umbrella, rain, rainy, protection, weather, shelter
+vision.pro: Vision Pro, headset, glasses, virtual reality, VR, AR, spatial computing
+video: video, video camera, camera, record, film, movie, call
+wallet.bifold: wallet, money, purse, pay, cash, cards, finance
+wand.and.stars: magic wand, magic, wand, stars, wizard, enhance, auto
+waveform: waveform, sound, audio, voice, recording, music, frequency
+wifi: Wi-Fi, wireless, internet, network, connection, signal, online
+wifi.router: router, Wi-Fi, wireless, internet, network, modem
+wind: wind, windy, breeze, air, weather, storm
+wrench: wrench, spanner, tool, repair, fix, settings, maintenance
+xmark: X, close, cancel, delete, remove, wrong, no
+zzz: zzz, sleep, sleepy, tired, nap, snore, bored

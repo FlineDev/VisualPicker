@@ -1,0 +1,240 @@
+# A symbol, followed by fitting CLDR emoji concepts. A leading @ uses only the CLDR short name.
+# The first concept supplies a direct match. A dash means the locale lists supply the direct match.
+airplane: ✈️ 🛩️ @🧳 @🛂
+airplane.arrival: 🛬 @🛂 @🧳
+airplane.departure: 🛫 @🧳 @🛂
+alarm: ⏰ @⏲️ @🔔
+alt: - @⌨️
+ant: 🐜 @🐞 @🪲
+apple.intelligence: - @🤖
+apple.logo: -
+applewatch: - ⌚ @📱
+archivebox: 🗃️ 🗄️ @📦
+arrow.down: ⬇️
+arrow.down.circle: ⬇️ @🔽
+arrow.down.square: ⬇️ @🔽
+arrow.left: ⬅️ @◀️
+arrow.left.circle: ⬅️ @◀️
+arrow.left.square: ⬅️ @◀️
+arrow.right: ➡️ @▶️
+arrow.right.circle: ➡️ @▶️
+arrow.right.square: ➡️ @▶️
+arrow.up: ⬆️
+arrow.up.arrow.down: ↕️ @🔃
+arrow.up.circle: ⬆️ @🔼
+arrow.up.square: ⬆️ @🔼
+asterisk.circle: ✳️ ✴️
+at.badge.minus: - @📧 @➖
+at.badge.plus: - @📧 @➕
+at.circle: - @📧
+atom: ⚛️
+bag: 🛍️ 👜 @🛒
+bandage: 🩹 @🩺
+barcode: - @🏷️
+battery.100: 🔋 @⚡
+bed.double: 🛏️ @😴 @🏨
+bell: 🔔 @⏰
+bell.badge: - 🔔 @⏰
+bell.slash: 🔕
+bin.xmark: - @🗑️
+birthday.cake: 🎂 @🎁 @🎉
+book: 📖 @📚
+book.circle: 📕 @📖
+bookmark: 🔖
+brain: 🧠
+briefcase: 💼 @🗂️
+bubble.left: 💬 @🗨️
+bubble.middle.bottom: 🗨️ @💬
+bubble.right: 💬 @🗨️
+building.columns: 🏛️ @🏦
+calendar: 📅 🗓️
+calendar.badge.clock: - @📅 @🕒
+calendar.badge.exclamationmark: - @📅 @❗
+camera: 📷 📸
+candybarphone: - @📱 @☎️
+car: 🚗 🚘 @🛣️
+cart: 🛒 @🛍️
+chart.bar: 📊 @📈
+chart.pie: - @📊
+checkmark: ✔️ ☑️ ✅
+checkmark.circle: ✅ @✔️
+checkmark.square: ☑️ @✔️
+clock: 🕒 @⏰ @⌚
+cloud: ☁️
+cloud.bolt: 🌩️ @⚡
+cloud.drizzle: - @🌧️
+cloud.fog: 🌫️
+cloud.hail: -
+cloud.heavyrain: - @🌧️
+cloud.moon: - @☁️ @🌙
+cloud.rain: 🌧️ @☔
+cloud.snow: 🌨️ @❄️
+cloud.sun: 🌤️ ⛅
+cpu: - @💻
+creditcard: 💳 @💵
+cross: - @➕ @🏥
+crown: 👑
+cube: 🧊 @🎲
+cup.and.saucer: ☕ @🍵
+desktopcomputer: 🖥️ @⌨️
+diamond: 💎 @♦️
+dice: 🎲
+display: - @🖥️ @📺
+doc: 📄 @📃
+doc.append: - @📄 @➕
+doc.on.clipboard: 📋 @📄
+doc.plaintext: - @📄
+doc.richtext: - @📄
+doc.text: - @📄
+dollarsign.circle: 💲 @💵
+drop: 💧 @🚰
+ear: 👂 @🦻
+earbuds: - @🎧
+envelope: ✉️ 📨 @📧
+envelope.badge: - @✉️ @📩
+equal.circle: 🟰
+exclamationmark.triangle: ⚠️ @❗
+eye: 👁️ 👀
+eye.slash: - @🙈
+face.dashed: - @🙂
+faceid: - @🙂
+face.smiling: 🙂 😃
+figure.stand: 🧍
+figure.walk: 🚶 @🥾
+film: 🎞️ 🎬
+fire.extinguisher: 🧯 @🔥
+flag: 🚩 @🏳️
+flame: 🔥 @🕯️
+flashlight.on.fill: 🔦 @💡
+folder: 📁 📂
+folder.badge.plus: - @📁 @➕
+fork.knife: 🍴 🍽️
+forward: ⏩ @▶️
+gamecontroller: 🎮 🕹️
+gauge: - @🚗
+gear: ⚙️ @🛠️
+gift: 🎁 @🎉
+globe: 🌐 🌍
+graduationcap: 🎓 @🏫
+hammer: 🔨 @🛠️
+hand.raised: ✋ 🖐️
+hands.clap: 👏
+headphones: 🎧 @🎵
+heart: ❤️ @💕
+heart.text.clipboard: - @📋 @🫀 @🩺
+hourglass: ⌛ ⏳
+house: 🏠 🏡
+icloud: - @☁️
+infinity: ♾️
+ipad: - @📱
+iphone: - 📱
+key: 🔑 🗝️
+keyboard: ⌨️
+laptopcomputer: 💻
+laser.burst: -
+leaf: 🍃 🌿 @🌱
+lifepreserver: 🛟 @🚤
+lightbulb: 💡
+link: 🔗
+list.bullet: - @📝
+location: - @🧭 @📍
+location.circle: - @🧭 @📍
+lock: 🔒 @🔐
+lock.open: 🔓
+macbook: - @💻
+magnifyingglass: 🔍 🔎
+mail: 📫 📪 📬 @✉️
+mail.stack: - @✉️ @📩
+map: 🗺️ @🧭
+medal: 🏅 🥇 @🏆
+megaphone: 📣 📢
+memories: - @🖼️ @📷
+menubar.rectangle: - @🖥️
+message: 💬 @📱
+mic: 🎤 🎙️
+microbe: 🦠
+minus.circle: ➖
+moon: 🌙 🌛 @🌕
+moon.stars: 🌃 @🌙 @⭐
+music.note: 🎵 🎶
+network: - @🌐 @🛜
+newspaper: 📰 🗞️
+number: - @🔢
+opticaldisc: 💿 📀
+paintbrush: 🖌️ @🎨
+paintpalette: 🎨 @🖌️
+paperclip: 📎 🖇️
+paperplane: - @✉️ @🛫
+parkingsign: 🅿️ @🚗
+pawprint: 🐾 @🐕 @🐈
+pencil: ✏️ @📝
+person: 🧍 @👤
+person.2: 👥 @🫂
+person.3: - @👥
+person.circle: 👤 @🧍
+phone: ☎️ 📞
+phone.arrow.up.right: - @📞
+pills: 💊 @🏥
+pin: 📍 📌
+play: ▶️
+plus: ➕
+plus.circle: ➕
+popcorn: 🍿 @🎬
+printer: 🖨️
+puzzlepiece: 🧩
+qrcode: - @📷
+questionmark: ❓ ❔
+questionmark.circle: ❔ @❓
+quote.bubble: - @💬
+rainbow: 🌈
+rectangle: - @⬜
+rectangle.stack: - @⬜
+rosette: 🏵️ 🎖️
+ruler: 📏 📐
+safari: - @🧭 @🌐
+scale.3d: - @📐
+scissors: ✂️
+scroll: 📜
+server.rack: - @🖥️
+shield: 🛡️
+shield.slash: - @🛡️
+shippingbox: 📦
+shower: 🚿
+signature: - @✍️ @🖊️
+sleep: 😴 💤 @🛏️
+slider.horizontal.3: 🎚️ @🎛️
+sparkles: ✨ @🌟
+speaker: 🔈 🔊 @🔉
+sportscourt: - @🏟️
+star: ⭐ 🌟
+star.circle: ⭐ @🌟
+stethoscope: 🩺
+stopwatch: ⏱️
+suitcase: 🧳 @✈️
+sun.max: ☀️ 🌞
+sunrise: 🌅 🌄
+sunset: 🌇
+tag: 🏷️
+target: 🎯
+terminal: - @💻
+thermometer: 🌡️
+ticket: 🎫 🎟️
+timer: ⏲️
+tornado: 🌪️
+touchid: -
+trash: 🗑️
+tray: 📥 📤
+trophy: 🏆 @🥇
+tv: 📺
+umbrella: ☂️ ☔
+vision.pro: - @🥽
+video: 📹 🎥
+wallet.bifold: - @💳 @💵
+wand.and.stars: 🪄 @✨
+waveform: - @🎵 @🎙️
+wifi: 🛜
+wifi.router: - 🛜
+wind: 💨 🌬️
+wrench: 🔧 @🛠️
+xmark: ❌ ✖️
+zzz: 💤 @😴

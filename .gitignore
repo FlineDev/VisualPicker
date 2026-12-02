@@ -3,3 +3,4 @@
 /Packages
 /*.xcodeproj
 xcuserdata/
+/Tools/KeywordGenerator/.build

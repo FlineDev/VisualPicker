@@ -1,0 +1,66 @@
+symbol | he | id | kk | ko | ms | th | uk | vi | zh | zh_Hant
+alt | מקש Alt | tombol Alt | Alt пернесі | Alt 키 | kekunci Alt | ปุ่ม Alt | клавіша Alt | phím Alt | Alt键, 选项键 | Alt 鍵, 選項鍵
+apple.intelligence | בינה מלאכותית | kecerdasan buatan | жасанды интеллект | 인공지능, 생성형 AI | kecerdasan buatan | ปัญญาประดิษฐ์ | штучний інтелект | trí tuệ nhân tạo | 人工智能, 苹果智能 | 人工智慧, 蘋果智慧
+apple.logo | לוגו אפל, תפוח | logo Apple, apel | Apple логотипі, алма | 애플 로고, 사과 | logo Apple, epal | โลโก้แอปเปิล, แอปเปิล | логотип Apple, яблуко | logo Apple, quả táo | 苹果标志, 苹果徽标 | 蘋果標誌, 蘋果商標
+applewatch | שעון חכם | jam tangan pintar | ақылды сағат | 애플워치, 스마트워치 | jam tangan pintar | นาฬิกาอัจฉริยะ | розумний годинник | đồng hồ thông minh | 苹果手表, 智能手表 | 蘋果手錶, 智慧型手錶
+at.badge.minus | הסרת כתובת | hapus alamat | мекенжайды жою | 주소 삭제 | buang alamat | ลบที่อยู่ | видалити адресу | xóa địa chỉ | 移除地址, 取消订阅 | 移除地址, 取消訂閱
+at.badge.plus | הוספת כתובת | tambah alamat | мекенжай қосу | 주소 추가 | tambah alamat | เพิ่มที่อยู่ | додати адресу | thêm địa chỉ | 添加地址, 订阅 | 加入地址, 訂閱
+at.circle | שטרודל, סימן את | tanda at, tanda keong | айқұлақ белгісі | 골뱅이, 앳 기호 | tanda at | เครื่องหมายแอต | равлик, собачка | dấu a còng | 艾特符号, 电子邮件地址 | 小老鼠符號, 電子郵件地址
+barcode | ברקוד | kode batang | штрихкод | 바코드 | kod bar | บาร์โค้ด, รหัสแท่ง | штрихкод | mã vạch | 条形码, 条码 | 條碼, 條形碼
+bell.badge | התראה חדשה | notifikasi baru | жаңа хабарландыру | 새 알림, 알림 배지 | pemberitahuan baharu | การแจ้งเตือนใหม่ | нове сповіщення | thông báo mới | 新通知, 通知角标 | 新通知, 通知標記
+bin.xmark | ריקון סל המיחזור | kosongkan tong sampah | себетті босату | 휴지통 비우기 | kosongkan tong sampah | ล้างถังขยะ | спорожнити кошик | dọn sạch thùng rác | 清空废纸篓, 永久删除 | 清空垃圾桶, 永久刪除
+calendar.badge.clock | לוח זמנים, פגישה | jadwal, janji temu | кесте, кездесу | 일정, 약속 시간 | jadual, janji temu | กำหนดการ, เวลานัดหมาย | розклад, зустріч | lịch trình, cuộc hẹn | 日程, 预约时间 | 行程, 預約時間
+calendar.badge.exclamationmark | התראה ביומן | peringatan kalender | күнтізбе ескертуі | 캘린더 경고 | amaran kalendar | การเตือนปฏิทิน | попередження календаря | cảnh báo lịch | 日历提醒, 期限 | 行事曆警示, 期限
+candybarphone | טלפון עם מקשים | ponsel bertombol | батырмалы телефон | 버튼식 휴대폰, 피처폰 | telefon berbutang | โทรศัพท์ปุ่มกด | кнопковий телефон | điện thoại phím bấm | 按键手机, 功能机 | 按鍵手機, 功能型手機
+chart.pie | תרשים עוגה | diagram lingkaran | дөңгелек диаграмма | 원형 차트, 파이 차트 | carta pai | แผนภูมิวงกลม | кругова діаграма | biểu đồ tròn | 饼图, 圆形图 | 圓餅圖, 圓形圖
+cloud.drizzle | טפטוף, גשם קל | gerimis | сіркіреме жаңбыр | 이슬비, 가랑비 | hujan renyai | ฝนปรอย, ฝนละออง | мряка, дрібний дощ | mưa phùn | 毛毛雨, 细雨 | 毛毛雨, 細雨
+cloud.hail | ברד | hujan es | бұршақ | 우박 | hujan batu | ลูกเห็บ | град | mưa đá | 冰雹 | 冰雹
+cloud.heavyrain | גשם כבד | hujan lebat | нөсер жаңбыр | 폭우, 호우 | hujan lebat | ฝนตกหนัก | злива, сильний дощ | mưa lớn, mưa xối xả | 暴雨, 大雨 | 豪雨, 大雨
+cloud.moon | לילה מעונן | malam berawan | бұлтты түн | 흐린 밤 | malam berawan | คืนที่มีเมฆ | хмарна ніч | đêm nhiều mây | 多云夜晚, 云遮月 | 多雲夜晚, 雲遮月
+cpu | מעבד | prosesor | процессор | 프로세서, 중앙처리장치 | pemproses | หน่วยประมวลผล | процесор | bộ xử lý | 处理器, 中央处理器 | 處理器, 中央處理器
+cross | צלב, סימן פלוס | salib, tanda tambah | айқыш, қосу белгісі | 십자, 십자가 | salib, tanda tambah | กากบาท, เครื่องหมายบวก | хрест, плюс | dấu thập, chữ thập | 十字, 十字形 | 十字, 十字形
+display | מסך, צג | layar, monitor | экран, монитор | 화면, 모니터 | skrin, monitor | หน้าจอ, จอภาพ | екран, монітор | màn hình | 屏幕, 显示器 | 螢幕, 顯示器
+doc.append | הוספה למסמך | tambahkan ke dokumen | құжатқа қосу | 문서에 추가 | tambah pada dokumen | เพิ่มลงในเอกสาร | додати до документа | thêm vào tài liệu | 追加文档, 添加到文档 | 附加文件, 加入文件
+doc.plaintext | טקסט פשוט | teks polos | пішімделмеген мәтін | 일반 텍스트 | teks biasa | ข้อความล้วน | простий текст | văn bản thuần túy | 纯文本, 无格式文本 | 純文字, 無格式文字
+doc.richtext | טקסט מעוצב | teks berformat | пішімделген мәтін | 서식 있는 텍스트 | teks berformat | ข้อความจัดรูปแบบ | форматований текст | văn bản định dạng | 富文本, 格式化文本 | 多格式文字, 格式化文字
+doc.text | מסמך טקסט | dokumen teks | мәтіндік құжат | 텍스트 문서 | dokumen teks | เอกสารข้อความ | текстовий документ | tài liệu văn bản | 文本文档 | 文字文件
+earbuds | אוזניות כפתור, אוזניות תוך-אוזן | earbud, penyuara telinga | құлақішілік құлаққап | 이어버드, 인이어 이어폰 | fon telinga, fon telinga dalam | หูฟังเอียร์บัด, หูฟังแบบสอดหู | навушники-вкладиші | tai nghe nhét tai | 入耳式耳机, 耳塞 | 入耳式耳機, 耳塞
+envelope.badge | דואר שלא נקרא | surel belum dibaca | оқылмаған хат | 읽지 않은 메일 | e-mel belum dibaca | อีเมลที่ยังไม่อ่าน | непрочитаний лист | thư chưa đọc | 未读邮件 | 未讀郵件
+eye.slash | הסתרה, בלתי נראה | sembunyikan, tak terlihat | жасыру, көрінбейтін | 숨기기, 보이지 않음 | sembunyikan, tidak kelihatan | ซ่อน, มองไม่เห็น | приховати, невидимий | ẩn, vô hình | 隐藏, 不可见 | 隱藏, 無法看見
+face.dashed | קווי מתאר של פנים | kontur wajah | бет пішіні | 얼굴 윤곽 | garis wajah | เส้นเค้าใบหน้า | контур обличчя | đường viền khuôn mặt | 面部轮廓 | 臉部輪廓
+faceid | זיהוי פנים | pengenalan wajah | бетті тану | 얼굴 인식 | pengecaman wajah | การจดจำใบหน้า | розпізнавання обличчя | nhận diện khuôn mặt | 面容识别 | 臉部辨識
+folder.badge.plus | תיקייה חדשה | folder baru | жаңа қалта | 새 폴더 | folder baharu | โฟลเดอร์ใหม่ | нова тека | thư mục mới | 新建文件夹 | 新增資料夾
+gauge | מד, מד מהירות | pengukur, pengukur kecepatan | өлшеуіш, жылдамдық өлшегіш | 계기판, 속도계 | tolok, meter laju | มาตรวัด, มาตรวัดความเร็ว | вимірювач, спідометр | đồng hồ đo, tốc kế | 仪表, 速度表 | 儀表, 速度計
+heart.text.clipboard | תיק רפואי | rekam medis | медициналық карта | 의료 기록 | rekod perubatan | เวชระเบียน | медична картка | hồ sơ y tế | 病历, 健康档案 | 病歷, 健康紀錄
+icloud | אחסון בענן | penyimpanan awan | бұлттық жад | 클라우드 저장소 | storan awan | พื้นที่จัดเก็บบนคลาวด์ | сховище в хмарі | lưu trữ đám mây | 云存储 | 雲端儲存
+ipad | טאבלט | tablet | планшет | 태블릿, 아이패드 | tablet | แท็บเล็ต, ไอแพด | планшет | máy tính bảng | 平板电脑 | 平板電腦
+iphone | טלפון חכם | ponsel pintar | смартфон | 스마트폰, 아이폰 | telefon pintar | สมาร์ตโฟน, ไอโฟน | смартфон | điện thoại thông minh | 智能手机 | 智慧型手機
+laser.burst | קרן לייזר | sinar laser | лазер сәулесі | 레이저 광선 | sinar laser | ลำแสงเลเซอร์ | лазерний промінь | tia laze | 激光束 | 雷射光束
+list.bullet | רשימת תבליטים | daftar berpoin | таңбалы тізім | 글머리 기호 목록 | senarai berbulet | รายการหัวข้อย่อย | маркований список | danh sách dấu đầu dòng | 项目符号列表 | 項目符號列表
+location | מיקום, מקום | lokasi, posisi | орналасқан жер, орын | 위치, 현재 위치 | lokasi, kedudukan | ตำแหน่ง, พิกัด | розташування, місце | vị trí, địa điểm | 位置, 定位 | 位置, 定位
+location.circle | מיקום, מקום | lokasi, posisi | орналасқан жер, орын | 위치, 현재 위치 | lokasi, kedudukan | ตำแหน่ง, พิกัด | розташування, місце | vị trí, địa điểm | 位置, 定位 | 位置, 定位
+macbook | מחשב נייד | laptop | ноутбук | 노트북, 맥북 | komputer riba | แล็ปท็อป, แม็คบุ๊ก | ноутбук | máy tính xách tay | 笔记本电脑 | 筆記型電腦
+mail.stack | ערימת מכתבים | tumpukan surat | хаттар бумасы | 편지 더미 | timbunan surat | กองจดหมาย | стос листів | chồng thư | 邮件堆, 多封邮件 | 郵件堆, 多封郵件
+memories | זיכרונות | kenangan | естеліктер | 추억 | kenangan | ความทรงจำ | спогади | kỷ niệm | 回忆, 记忆 | 回憶, 記憶
+menubar.rectangle | שורת התפריטים | bilah menu | мәзір жолағы | 메뉴 막대 | bar menu | แถบเมนู | смуга меню | thanh menu | 菜单栏 | 選單列
+network | רשת | jaringan | желі | 네트워크 | rangkaian | เครือข่าย | мережа | mạng | 网络 | 網路
+number | מספר, ספרה | angka, nomor | сан, нөмір | 숫자, 번호 | angka, nombor | ตัวเลข, หมายเลข | число, номер | số, chữ số | 数字, 编号 | 數字, 編號
+paperplane | מטוס נייר, שליחה | pesawat kertas, kirim | қағаз ұшақ, жіберу | 종이비행기, 보내기 | kapal terbang kertas, hantar | เครื่องบินกระดาษ, ส่ง | паперовий літачок, надіслати | máy bay giấy, gửi | 纸飞机, 发送 | 紙飛機, 傳送
+person.3 | קבוצה, שלושה אנשים | kelompok, tiga orang | топ, үш адам | 그룹, 세 사람 | kumpulan, tiga orang | กลุ่ม, สามคน | група, три людини | nhóm, ba người | 群组, 三人 | 群組, 三人
+phone.arrow.up.right | שיחה יוצאת | panggilan keluar | шығыс қоңырау | 발신 통화 | panggilan keluar | สายโทรออก | вихідний виклик | cuộc gọi đi | 呼出电话, 拨出 | 撥出電話, 撥打
+qrcode | קוד QR | kode QR | QR коды | QR 코드 | kod QR | คิวอาร์โค้ด | QR-код | mã QR | 二维码, QR码 | 二維條碼, QR碼
+quote.bubble | ציטוט, מירכאות | kutipan, tanda kutip | дәйексөз, тырнақша | 인용, 따옴표 | petikan, tanda petik | คำพูดอ้างอิง, อัญประกาศ | цитата, лапки | trích dẫn, ngoặc kép | 引用, 引号 | 引用, 引號
+rectangle | מלבן | persegi panjang | тіктөртбұрыш | 직사각형 | segi empat tepat | สี่เหลี่ยมผืนผ้า | прямокутник | hình chữ nhật | 矩形, 长方形 | 矩形, 長方形
+rectangle.stack | מלבנים מוערמים | tumpukan persegi panjang | тіктөртбұрыштар қатпары | 직사각형 더미 | timbunan segi empat tepat | สี่เหลี่ยมผืนผ้าซ้อนกัน | стос прямокутників | chồng hình chữ nhật | 矩形堆叠, 图层 | 矩形堆疊, 圖層
+safari | דפדפן | peramban | браузер | 웹 브라우저, 사파리 | pelayar web | เว็บเบราว์เซอร์, ซาฟารี | браузер | trình duyệt web | 浏览器, 网页 | 瀏覽器, 網頁
+scale.3d | שינוי גודל בתלת־ממד | ubah skala 3D | үш өлшемді масштабтау | 3차원 크기 조절 | penskalaan 3D | ปรับขนาดสามมิติ | тривимірне масштабування | đổi tỉ lệ ba chiều | 三维缩放, 调整大小 | 三維縮放, 調整大小
+server.rack | ארון שרתים | rak server | сервер сөресі | 서버 랙 | rak pelayan | ตู้เซิร์ฟเวอร์ | серверна стійка | giá đỡ máy chủ | 服务器机架, 机柜 | 伺服器機架, 機櫃
+shield.slash | ללא הגנה | tanpa perlindungan | қорғаныссыз | 보호 해제 | tanpa perlindungan | ไม่มีการป้องกัน | без захисту | không bảo vệ | 无保护, 关闭防护 | 無防護, 關閉防護
+signature | חתימה | tanda tangan | қолтаңба | 서명, 사인 | tandatangan | ลายเซ็น | підпис | chữ ký | 签名, 签字 | 簽名, 簽字
+sportscourt | מגרש ספורט | lapangan olahraga | спорт алаңы | 스포츠 코트, 경기장 | gelanggang sukan | สนามกีฬา | спортивний майданчик | sân thể thao | 运动场, 球场 | 運動場, 球場
+terminal | מסוף, שורת פקודה | terminal, baris perintah | терминал, пәрмен жолы | 터미널, 명령줄 | terminal, baris perintah | เทอร์มินัล, บรรทัดคำสั่ง | термінал, командний рядок | thiết bị đầu cuối, dòng lệnh | 终端, 命令行 | 終端機, 命令列
+touchid | טביעת אצבע | sidik jari | саусақ ізі | 지문 인식 | cap jari | ลายนิ้วมือ | відбиток пальця | dấu vân tay | 指纹识别, 触控ID | 指紋辨識, Touch ID
+vision.pro | משקפי מציאות משולבת | perangkat realitas campuran | аралас шындық көзілдірігі | 혼합 현실 헤드셋, 비전 프로 | set kepala realiti campuran | แว่นความเป็นจริงผสม | гарнітура змішаної реальності | kính thực tế hỗn hợp | 混合现实头显, 空间计算 | 混合實境頭戴裝置, 空間運算
+wallet.bifold | ארנק | dompet | әмиян | 지갑 | dompet | กระเป๋าสตางค์ | гаманець | ví tiền | 钱包, 皮夹 | 錢包, 皮夾
+waveform | צורת גל | bentuk gelombang | толқын пішіні | 파형, 음파 | bentuk gelombang | รูปคลื่น | форма хвилі | dạng sóng | 波形, 声波 | 波形, 聲波
+wifi.router | נתב אלחוטי | perute nirkabel | сымсыз маршрутизатор | 무선 공유기, 와이파이 라우터 | penghala tanpa wayar | เราเตอร์ไร้สาย | бездротовий маршрутизатор | bộ định tuyến không dây | 无线路由器 | 無線路由器, 無線分享器

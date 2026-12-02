@@ -1,0 +1,66 @@
+symbol | it | lt | nl | no | pl | pt | ro | sk | sl | sv
+alt | tasto Alt | Alt klavišas | Alt-toets | Alt-tast | klawisz Alt | tecla Alt | tasta Alt | kláves Alt | tipka Alt | Alt-tangent
+apple.intelligence | intelligenza artificiale | dirbtinis intelektas | kunstmatige intelligentie | kunstig intelligens | sztuczna inteligencja | inteligência artificial | inteligență artificială | umelá inteligencia | umetna inteligenca | artificiell intelligens
+apple.logo | logo Apple, mela | „Apple“ logotipas, obuolys | Apple-logo, appel | Apple-logo, eple | logo Apple, jabłko | logotipo da Apple, maçã | sigla Apple, măr | logo Apple, jablko | logotip Apple, jabolko | Apple-logotyp, äpple
+applewatch | orologio intelligente | išmanusis laikrodis | smartwatch, slim horloge | smartklokke | inteligentny zegarek | relógio inteligente | ceas inteligent | inteligentné hodinky | pametna ura | smartklocka
+at.badge.minus | rimuovi indirizzo | pašalinti adresą | adres verwijderen | fjern adresse | usuń adres | remover endereço | elimină adresa | odstrániť adresu | odstrani naslov | ta bort adress
+at.badge.plus | aggiungi indirizzo | pridėti adresą | adres toevoegen | legg til adresse | dodaj adres | adicionar endereço | adaugă adresă | pridať adresu | dodaj naslov | lägg till adress
+at.circle | chiocciola | eta ženklas | apenstaartje | krøllalfa | małpa | arroba | arond | zavináč | afna | snabel-a
+barcode | codice a barre | brūkšninis kodas | streepjescode | strekkode | kod kreskowy | código de barras | cod de bare | čiarový kód | črtna koda | streckkod
+bell.badge | nuova notifica | naujas pranešimas | nieuwe melding | nytt varsel | nowe powiadomienie | nova notificação | notificare nouă | nové upozornenie | novo obvestilo | ny notis
+bin.xmark | svuota cestino | ištuštinti šiukšlinę | leeg prullenmand | tøm papirkurven | opróżnij kosz | esvaziar lixeira | golește coșul | vyprázdniť kôš | izprazni koš | töm papperskorgen
+calendar.badge.clock | orario, appuntamento | tvarkaraštis, susitikimas | planning, afspraak | tidsplan, avtale | harmonogram, spotkanie | horário, compromisso | program, întâlnire | rozvrh, termín | urnik, sestanek | schema, möte
+calendar.badge.exclamationmark | avviso del calendario | kalendoriaus įspėjimas | agendawaarschuwing | kalendervarsel | alert kalendarza | alerta do calendário | alertă din calendar | upozornenie kalendára | opozorilo koledarja | kalendervarning
+candybarphone | telefono a tasti | mygtukinis telefonas | telefoon met toetsen | knappetelefon | telefon z klawiszami | celular com teclas | telefon cu taste | tlačidlový telefón | telefon s tipkami | knapptelefon
+chart.pie | grafico a torta | skritulinė diagrama | cirkeldiagram, taartdiagram | sektordiagram | wykres kołowy | gráfico de setores, gráfico de pizza | diagramă circulară | koláčový graf | tortni grafikon | cirkeldiagram
+cloud.drizzle | pioviggine | dulksna | motregen | yr | mżawka | garoa, chuvisco | burniță | mrholenie | rosenje | duggregn
+cloud.hail | grandine | kruša | hagel | hagl | grad | granizo | grindină | krupobitie | toča | hagel
+cloud.heavyrain | acquazzone, nubifragio | liūtis | stortregen, plensbui | styrtregn | ulewa | chuva forte, temporal | ploaie torențială | lejak | naliv | skyfall, ösregn
+cloud.moon | notte nuvolosa | debesuota naktis | bewolkte nacht | overskyet natt | pochmurna noc | noite nublada | noapte înnorată | zamračená noc | oblačna noč | molnig natt
+cpu | processore | procesorius | processor | prosessor | procesor | processador | procesor | procesor | procesor | processor
+cross | croce | kryžius | kruis | kors | krzyż | cruz | cruce | kríž | križ | kors
+display | schermo, monitor | ekranas, monitorius | scherm, monitor | skjerm, monitor | ekran, monitor | tela, monitor, ecrã | ecran, monitor | obrazovka, monitor | zaslon, monitor | skärm, bildskärm
+doc.append | aggiungi al documento | pridėti prie dokumento | aan document toevoegen | legg til i dokument | dołącz do dokumentu | anexar ao documento | adaugă la document | pridať do dokumentu | dodaj v dokument | lägg till i dokument
+doc.plaintext | testo semplice | paprastasis tekstas | platte tekst | ren tekst | zwykły tekst | texto simples | text simplu | obyčajný text | golo besedilo | oformaterad text
+doc.richtext | testo formattato | formatuotasis tekstas | opgemaakte tekst | formatert tekst | sformatowany tekst | texto formatado | text formatat | formátovaný text | oblikovano besedilo | formaterad text
+doc.text | documento di testo | tekstinis dokumentas | tekstdocument | tekstdokument | dokument tekstowy | documento de texto | document text | textový dokument | besedilni dokument | textdokument
+earbuds | auricolari | ausinukai | oordopjes | ørepropper | słuchawki douszne | fones intra-auriculares | căști intraauriculare | slúchadlá do uší | ušesne slušalke | öronsnäckor
+envelope.badge | posta non letta | neskaitytas laiškas | ongelezen post | ulest e-post | nieprzeczytana poczta | correio não lido | mesaj necitit | neprečítaná pošta | neprebrana pošta | oläst post
+eye.slash | nascondi, invisibile | slėpti, nematomas | verbergen, onzichtbaar | skjul, usynlig | ukryj, niewidoczny | ocultar, invisível | ascunde, invizibil | skryť, neviditeľný | skrij, nevidno | dölj, osynlig
+face.dashed | contorno del viso | veido kontūras | gezichtscontour | ansiktskontur | kontur twarzy | contorno do rosto | conturul feței | obrys tváre | obris obraza | ansiktskontur
+faceid | riconoscimento facciale | veido atpažinimas | gezichtsherkenning | ansiktsgjenkjenning | rozpoznawanie twarzy | reconhecimento facial | recunoaștere facială | rozpoznávanie tváre | prepoznavanje obraza | ansiktsigenkänning
+folder.badge.plus | nuova cartella | naujas aplankas | nieuwe map | ny mappe | nowy folder | nova pasta | dosar nou | nový priečinok | nova mapa | ny mapp
+gauge | indicatore, tachimetro | matuoklis, spidometras | meter, snelheidsmeter | måler, speedometer | miernik, prędkościomierz | medidor, velocímetro | indicator, vitezometru | meradlo, rýchlomer | merilnik, števec hitrosti | mätare, hastighetsmätare
+heart.text.clipboard | cartella clinica | medicininė kortelė | medisch dossier | pasientjournal | dokumentacja medyczna | prontuário médico | fișă medicală | zdravotná dokumentácia | zdravstvena kartoteka | patientjournal
+icloud | archiviazione cloud | debesų saugykla | cloudopslag | skylagring | pamięć w chmurze | armazenamento em nuvem | stocare în cloud | cloudové úložisko | shramba v oblaku | molnlagring
+ipad | tablet | planšetinis kompiuteris | tablet | nettbrett | tablet | tablet | tabletă | tablet | tablični računalnik | surfplatta
+iphone | smartphone | išmanusis telefonas | smartphone | smarttelefon | smartfon | celular, smartphone | telefon inteligent | smartfón | pametni telefon | smarttelefon
+laser.burst | raggio laser | lazerio spindulys | laserstraal | laserstråle | wiązka laserowa | raio laser | rază laser | laserový lúč | laserski žarek | laserstråle
+list.bullet | elenco puntato | sąrašas su ženkleliais | opsommingstekens, lijst | punktliste | lista punktowana | lista com marcadores | listă cu marcatori | zoznam s odrážkami | označen seznam | punktlista
+location | posizione | vieta, padėtis | locatie, positie | posisjon, sted | lokalizacja | localização | locație | poloha, miesto | lokacija, položaj | plats, position
+location.circle | posizione | vieta, padėtis | locatie, positie | posisjon, sted | lokalizacja | localização | locație | poloha, miesto | lokacija, položaj | plats, position
+macbook | portatile, computer portatile | nešiojamasis kompiuteris | laptop | bærbar datamaskin | laptop | notebook, computador portátil | laptop | prenosný počítač | prenosnik | bärbar dator
+mail.stack | pila di lettere | laiškų krūva | stapel brieven | bunke brev | stos listów | pilha de cartas | teanc de scrisori | stoh listov | kup pisem | brevhög
+memories | ricordi | prisiminimai | herinneringen | minner | wspomnienia | memórias, lembranças | amintiri | spomienky | spomini | minnen
+menubar.rectangle | barra dei menu | meniu juosta | menubalk | menylinje | pasek menu | barra de menus | bară de meniu | panel s ponukami | menijska vrstica | menyrad
+network | rete | tinklas | netwerk | nettverk | sieć | rede | rețea | sieť | omrežje | nätverk
+number | numero, cifra | skaičius, numeris | getal, nummer | tall, nummer | liczba, numer | número | număr | číslo | število, številka | tal, nummer
+paperplane | aeroplanino di carta, invia | popierinis lėktuvėlis, siųsti | papieren vliegtuigje, verzenden | papirfly, send | papierowy samolot, wyślij | avião de papel, enviar | avion de hârtie, trimite | papierové lietadlo, odoslať | papirnato letalo, pošlji | pappersflygplan, skicka
+person.3 | gruppo, tre persone | grupė, trys žmonės | groep, drie personen | gruppe, tre personer | grupa, trzy osoby | grupo, três pessoas | grup, trei persoane | skupina, traja ľudia | skupina, tri osebe | grupp, tre personer
+phone.arrow.up.right | chiamata in uscita | išeinantis skambutis | uitgaand gesprek | utgående anrop | połączenie wychodzące | chamada de saída | apel efectuat | odchádzajúci hovor | odhodni klic | utgående samtal
+qrcode | codice QR | QR kodas | QR-code | QR-kode | kod QR | código QR | cod QR | QR kód | koda QR | QR-kod
+quote.bubble | citazione, virgolette | citata, kabutės | citaat, aanhalingstekens | sitat, anførselstegn | cytat, cudzysłów | citação, aspas | citat, ghilimele | citát, úvodzovky | citat, narekovaji | citat, citattecken
+rectangle | rettangolo | stačiakampis | rechthoek | rektangel | prostokąt | retângulo | dreptunghi | obdĺžnik | pravokotnik | rektangel
+rectangle.stack | pila di rettangoli | stačiakampių krūva | stapel rechthoeken | stabel rektangler | stos prostokątów | pilha de retângulos | stivă de dreptunghiuri | stoh obdĺžnikov | kup pravokotnikov | staplade rektanglar
+safari | browser | naršyklė | browser | nettleser | przeglądarka | navegador | navigator web, browser | prehliadač | brskalnik | webbläsare
+scale.3d | ridimensionamento 3D | trimatis mastelio keitimas | 3D-schaling | 3D-skalering | skalowanie 3D | redimensionamento 3D | scalare 3D | zmena mierky 3D | merilo 3D | 3D-skalning
+server.rack | rack per server | serverių stovas | serverrek | serverstativ | szafa serwerowa | rack de servidores | rastel de servere | stojan na servery | strežniška omara | serverrack
+shield.slash | senza protezione | be apsaugos | zonder bescherming | uten beskyttelse | bez ochrony | sem proteção | fără protecție | bez ochrany | brez zaščite | utan skydd
+signature | firma | parašas | handtekening | signatur, underskrift | podpis | assinatura | semnătură | podpis | podpis | namnteckning, underskrift
+sportscourt | campo sportivo | sporto aikštelė | sportveld | idrettsbane | boisko sportowe | quadra esportiva, campo desportivo | teren de sport | športové ihrisko | športno igrišče | idrottsplan
+terminal | terminale, riga di comando | terminalas, komandų eilutė | terminal, opdrachtregel | terminal, kommandolinje | terminal, wiersz poleceń | terminal, linha de comando | terminal, linie de comandă | terminál, príkazový riadok | terminal, ukazna vrstica | terminal, kommandorad
+touchid | impronta digitale | piršto atspaudas | vingerafdruk | fingeravtrykk | odcisk palca | impressão digital | amprentă digitală | odtlačok prsta | prstni odtis | fingeravtryck
+vision.pro | visore per realtà mista | mišriosios realybės akiniai | mixedrealitybril | briller for blandet virkelighet | gogle rzeczywistości mieszanej | óculos de realidade mista | cască de realitate mixtă | okuliare na zmiešanú realitu | očala za mešano resničnost | headset för blandad verklighet
+wallet.bifold | portafoglio | piniginė | portemonnee | lommebok | portfel | carteira | portofel | peňaženka | denarnica | plånbok
+waveform | forma d’onda | bangos forma | golfvorm | bølgeform | kształt fali | forma de onda | formă de undă | tvar vlny | valovna oblika | vågform
+wifi.router | router senza fili | belaidis maršrutizatorius | draadloze router | trådløs ruter | router bezprzewodowy | roteador sem fio | router fără fir | bezdrôtový smerovač | brezžični usmerjevalnik | trådlös router

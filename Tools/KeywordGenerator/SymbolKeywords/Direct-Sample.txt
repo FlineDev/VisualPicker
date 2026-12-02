@@ -1,0 +1,66 @@
+symbol | de | ja | ar | hi | ru | tr
+alt | Alt-Taste, Wahltaste, Tastenkürzel | Altキー, オプションキー, 修飾キー | مفتاح التبديل, زر ألت | ऑल्ट कुंजी, विकल्प कुंजी | клавиша Alt, модификатор | Alt tuşu, seçenek tuşu
+apple.intelligence | Apple Intelligence, künstliche Intelligenz, KI, Schreibwerkzeuge | Apple Intelligence, 人工知能, 生成AI, 作文ツール | ذكاء آبل, ذكاء اصطناعي, أدوات الكتابة | Apple Intelligence, कृत्रिम बुद्धिमत्ता, लेखन उपकरण | Apple Intelligence, искусственный интеллект, нейросеть | Apple Intelligence, yapay zekâ, yazma araçları
+apple.logo | Apple-Logo, Apfel, Markenzeichen | Appleロゴ, アップルマーク, リンゴ | شعار آبل, تفاحة | ऐपल लोगो, सेब, ब्रांड | логотип Apple, яблоко, эмблема | Apple logosu, elma, marka
+applewatch | Apple Watch, Smartwatch, Armbanduhr | Apple Watch, スマートウォッチ, 腕時計 | ساعة آبل, ساعة ذكية | ऐपल वॉच, स्मार्टवॉच, कलाई घड़ी | Apple Watch, умные часы, наручные часы | Apple Watch, akıllı saat, kol saati
+at.badge.minus | At-Zeichen, Klammeraffe, abmelden, entfernen | アットマーク, 解除, 削除 | علامة آت, إلغاء الاشتراك, إزالة | ऐट चिह्न, सदस्यता हटाएँ | собака, отписка, удалить адрес | et işareti, abonelikten çık, kaldır
+at.badge.plus | At-Zeichen, Klammeraffe, anmelden, hinzufügen | アットマーク, 追加, 購読 | علامة آت, اشتراك, إضافة | ऐट चिह्न, सदस्यता जोड़ें | собака, подписка, добавить адрес | et işareti, abone ol, ekle
+at.circle | At-Zeichen, Klammeraffe, E-Mail-Adresse | アットマーク, メールアドレス, 宛先 | علامة آت, عنوان البريد الإلكتروني | ऐट चिह्न, ईमेल पता | собака, электронный адрес | et işareti, e-posta adresi
+barcode | Strichcode, Barcode, Kassenetikett | バーコード, 商品コード, 読み取り | رمز شريطي, باركود, مسح | बारकोड, उत्पाद कोड, स्कैन | штрихкод, сканирование, товарный код | barkod, çizgi kodu, tarama
+bell.badge | Benachrichtigung, neue Meldung, Hinweis | 通知バッジ, 新着通知, お知らせ | شارة التنبيه, إشعار جديد | सूचना बैज, नई सूचना | значок уведомления, новое оповещение | bildirim rozeti, yeni bildirim
+bin.xmark | Papierkorb leeren, endgültig löschen | ゴミ箱を空にする, 完全に削除 | إفراغ سلة المهملات, حذف نهائي | कूड़ेदान खाली करें, स्थायी रूप से हटाएँ | очистить корзину, удалить навсегда | çöp kutusunu boşalt, kalıcı sil
+calendar.badge.clock | Termin, Uhrzeit, Zeitplan, Agenda | 予定時刻, スケジュール, 予約 | موعد, جدول المواعيد, تقويم بساعة | समय सारणी, नियोजित मुलाकात, कैलेंडर | расписание, встреча, календарь со временем | randevu, zaman çizelgesi, takvim saati
+calendar.badge.exclamationmark | Terminwarnung, Frist, überfällig | 予定の警告, 締め切り, 期限切れ | تنبيه موعد, مهلة, موعد نهائي | कैलेंडर चेतावनी, समय सीमा | предупреждение календаря, крайний срок, просрочено | takvim uyarısı, son tarih, gecikmiş
+candybarphone | Tastenhandy, Mobiltelefon, altes Handy | ストレート携帯, ガラケー, 携帯電話 | هاتف بأزرار, هاتف محمول تقليدي | बटन वाला फ़ोन, साधारण मोबाइल | кнопочный телефон, мобильник | tuşlu telefon, cep telefonu
+chart.pie | Kreisdiagramm, Tortendiagramm, Anteil, Prozent | 円グラフ, 割合, 構成比 | مخطط دائري, رسم دائري, نسبة | वृत्त आलेख, पाई चार्ट, अनुपात | круговая диаграмма, доля, процент | pasta grafik, daire grafiği, oran
+cloud.drizzle | Nieselregen, Sprühregen, nieseln | 霧雨, 小雨, こさめ | رذاذ المطر, مطر خفيف | बूंदाबांदी, हल्की बारिश | морось, мелкий дождь | çiseleme, çisenti, hafif yağmur
+cloud.hail | Hagel, Hagelschauer, Eiskörner | ひょう, 雹, あられ | بَرَد, حبات البرد | ओले, ओलावृष्टि | град, градины | dolu, dolu yağışı
+cloud.heavyrain | Starkregen, Platzregen, Wolkenbruch | 大雨, 豪雨, 土砂降り | مطر غزير, هطول شديد | मूसलाधार बारिश, तेज़ वर्षा | ливень, сильный дождь | sağanak, şiddetli yağmur
+cloud.moon | bewölkte Nacht, Nachtwetter, Mond hinter Wolken | 曇りの夜, 夜の曇り, 月と雲 | ليلة غائمة, قمر وراء السحب | बादलों भरी रात, चाँद और बादल | облачная ночь, луна за облаками | bulutlu gece, ay ve bulut
+cpu | Prozessor, Rechenkern, Mikrochip | CPU, プロセッサ, 中央処理装置 | معالج, وحدة المعالجة المركزية, شريحة | प्रोसेसर, केंद्रीय प्रसंस्करण इकाई, चिप | процессор, центральный процессор, микросхема | işlemci, merkezi işlem birimi, yonga
+cross | Kreuz, Hilfe, Verbandskasten | 十字, 救護, 応急処置 | صليب, علامة زائد, إسعافات | क्रॉस, धन चिह्न, प्राथमिक उपचार | крест, медпомощь, аптечка | haç, artı, ilk yardım
+display | Bildschirm, Monitor, Anzeige | ディスプレイ, 画面, モニター | شاشة, شاشة عرض | स्क्रीन, मॉनिटर, प्रदर्शक | экран, монитор, дисплей | ekran, monitör, görüntü
+doc.append | Dokument ergänzen, anfügen, hinzufügen | 文書へ追加, 追記, 挿入 | إلحاق بمستند, إضافة إلى ملف | दस्तावेज़ में जोड़ें, संलग्न करें | дополнить документ, добавить в файл | belgeye ekle, iliştir
+doc.plaintext | Klartext, reine Textdatei, unformatiert | プレーンテキスト, 書式なし, テキストファイル | نص عادي, نص بلا تنسيق | सादा पाठ, बिना स्वरूप का पाठ | простой текст, без форматирования | düz metin, biçimsiz metin
+doc.richtext | formatierter Text, Rich Text, Textformatierung | リッチテキスト, 書式付き文書 | نص منسق, تنسيق النص | स्वरूपित पाठ, रिच टेक्स्ट | форматированный текст, разметка | biçimlendirilmiş metin, zengin metin
+doc.text | Textdokument, Schriftstück, Bericht | テキスト文書, 書類, レポート | مستند نصي, وثيقة, تقرير | पाठ दस्तावेज़, लेख, रिपोर्ट | текстовый документ, отчёт, запись | metin belgesi, yazı, rapor
+earbuds | Ohrhörer, In-Ear, Stöpsel | イヤホン, インイヤー, イヤーバッド | سماعات أذن, سماعات داخل الأذن | ईयरबड, कान के फ़ोन | наушники-вкладыши, затычки | kulak içi kulaklık, kulak tıkacı
+envelope.badge | ungelesen, neue E-Mail, Posteingang | 未読メール, 新着メール | رسالة غير مقروءة, بريد جديد | अपठित ईमेल, नया संदेश | непрочитанное письмо, новая почта | okunmamış e-posta, yeni ileti
+eye.slash | ausblenden, unsichtbar, Sichtbarkeit aus | 非表示, 隠す, 見えない | إخفاء, غير مرئي, حجب | छिपाएँ, अदृश्य, गोपनीय | скрыть, невидимый, выключить видимость | gizle, görünmez, görünürlüğü kapat
+face.dashed | Gesichtsumriss, Porträt, Gesichtserkennung | 顔の輪郭, 顔の枠, 顔検出 | محيط الوجه, إطار الوجه | चेहरे की रूपरेखा, चेहरा पहचान | контур лица, обнаружение лица | yüz çizgisi, yüz algılama
+faceid | Face ID, Gesichtserkennung, Entsperren | Face ID, 顔認証, ロック解除 | بصمة الوجه, تعرف على الوجه, فتح القفل | चेहरा पहचान, फ़ेस आईडी, अनलॉक | Face ID, распознавание лица, разблокировка | Face ID, yüz tanıma, kilit açma
+folder.badge.plus | neuer Ordner, Ordner hinzufügen, Verzeichnis | 新規フォルダ, フォルダ追加 | مجلد جديد, إضافة مجلد | नया फ़ोल्डर, फ़ोल्डर जोड़ें | новая папка, добавить папку | yeni klasör, klasör ekle
+gauge | Messanzeige, Tacho, Tachometer, Messgerät | メーター, 速度計, 計器 | مقياس, عداد السرعة | गेज, मापक, गति मापी | шкала, прибор, спидометр | gösterge, hızölçer, ölçüm
+heart.text.clipboard | Gesundheitsakte, Krankenakte, Arztbericht | 診療記録, 健康記録, カルテ | سجل طبي, ملف صحي | चिकित्सा रिकॉर्ड, स्वास्थ्य विवरण | медицинская карта, история болезни | sağlık kaydı, hasta dosyası
+icloud | iCloud, Cloudspeicher, Synchronisierung | iCloud, クラウド保存, 同期 | آي كلاود, تخزين سحابي, مزامنة | आईक्लाउड, क्लाउड भंडारण, सिंक | iCloud, облачное хранилище, синхронизация | iCloud, bulut depolama, eşzamanlama
+ipad | iPad, Tablet, Touchscreen | iPad, タブレット, タッチパネル | آيباد, جهاز لوحي | आईपैड, टैबलेट, टचस्क्रीन | iPad, планшет, сенсорный экран | iPad, tablet, dokunmatik ekran
+iphone | iPhone, Smartphone, Mobiltelefon | iPhone, スマートフォン, アイフォン | آيفون, هاتف ذكي | आईफ़ोन, स्मार्टफ़ोन, मोबाइल | iPhone, айфон, смартфон | iPhone, akıllı telefon, cep telefonu
+laser.burst | Laserstrahl, Lichtblitz, Laserimpuls | レーザー光線, レーザー照射, 閃光 | شعاع ليزر, نبضة ليزر | लेज़र किरण, प्रकाश पुंज | лазерный луч, импульс, вспышка | lazer ışını, ışık patlaması
+list.bullet | Aufzählung, Stichpunkte, Liste | 箇条書き, リスト, 項目 | قائمة نقطية, تعداد نقطي | बिंदुवार सूची, बुलेट सूची | маркированный список, пункты | madde işaretli liste, maddeler
+location | Standort, Position, GPS, Positionierung | 現在地, 位置情報, 測位 | موقع, تحديد الموقع, ملاحة | स्थान, स्थिति, जीपीएस | местоположение, геопозиция, навигация | konum, yer, yön bulma
+location.circle | Standort, Position, Ortung, GPS | 現在地, 位置情報, 測位 | موقع, تحديد الموقع, ملاحة | स्थान, स्थिति, जीपीएस | местоположение, геопозиция, навигация | konum, yer, yön bulma
+macbook | MacBook, Notebook, Laptop | MacBook, ノートパソコン | ماك بوك, حاسوب محمول | मैकबुक, लैपटॉप | MacBook, макбук, ноутбук | MacBook, dizüstü bilgisayar
+mail.stack | Briefstapel, Post, mehrere E-Mails | メールの束, 複数メール | رزمة رسائل, رسائل متعددة | डाक का ढेर, कई ईमेल | стопка писем, несколько сообщений | posta yığını, birden çok e-posta
+memories | Erinnerungen, Fotoalbum, Rückblick | 思い出, 写真アルバム, 振り返り | ذكريات, ألبوم صور | यादें, फ़ोटो एल्बम | воспоминания, фотоальбом | anılar, fotoğraf albümü
+menubar.rectangle | Menüleiste, obere Leiste | メニューバー, 上部メニュー | شريط القوائم, القائمة العلوية | मेनू पट्टी, शीर्ष मेनू | строка меню, верхнее меню | menü çubuğu, üst menü
+network | Netzwerk, Internet, Verbindung | ネットワーク, 接続, 通信 | شبكة, اتصال, إنترنت | नेटवर्क, संपर्क, इंटरनेट | сеть, соединение, интернет | ağ, bağlantı, internet
+number | Zahl, Nummer, Ziffer, Raute | 数字, 番号, シャープ | رقم, عدد, علامة المربع | संख्या, अंक, हैश | число, номер, решётка | sayı, numara, kare işareti
+paperplane | Papierflieger, senden, abschicken | 紙飛行機, 送信, 送る | طائرة ورقية, إرسال | कागज़ का हवाई जहाज़, भेजें | бумажный самолётик, отправить | kâğıt uçak, gönder
+person.3 | Gruppe, Team, drei Personen | グループ, 三人, チーム | مجموعة, ثلاثة أشخاص, فريق | समूह, तीन लोग, दल | группа, три человека, команда | grup, üç kişi, ekip
+phone.arrow.up.right | ausgehender Anruf, jemanden anrufen | 発信, 発信通話 | مكالمة صادرة, اتصال صادر | जावक कॉल, कॉल करें | исходящий вызов, позвонить | giden arama, arama yap
+qrcode | QR-Code, scannen, Matrixcode | QRコード, 二次元コード, 読み取り | رمز الاستجابة السريعة, رمز QR, مسح | क्यूआर कोड, स्कैन | QR-код, двумерный код, сканирование | QR kodu, karekod, tara
+quote.bubble | Zitat, wörtliche Rede, Anführungszeichen | 引用, 引用符, 発言 | اقتباس, علامات تنصيص | उद्धरण, उद्धरण चिह्न | цитата, кавычки, прямая речь | alıntı, tırnak işareti
+rectangle | Rechteck, rechteckig, Fläche | 長方形, 四角形 | مستطيل, شكل مستطيل | आयत, आयताकार | прямоугольник, прямоугольный | dikdörtgen, dörtgen
+rectangle.stack | Stapel, Ebenen, Kartenstapel | 重なる長方形, カードの束, レイヤー | مستطيلات متراكبة, طبقات | आयतों का ढेर, परतें | стопка прямоугольников, слои | dikdörtgen yığını, katmanlar
+safari | Safari, Browser, Webseite | Safari, ブラウザ, ウェブ | سفاري, متصفح, ويب | सफ़ारी, ब्राउज़र, वेब | Safari, браузер, веб | Safari, tarayıcı, ağ sayfası
+scale.3d | Größe ändern, skalieren, dreidimensional | 3D拡大縮小, スケール変更 | تحجيم ثلاثي الأبعاد, تغيير الحجم | त्रिआयामी आकार बदलें, माप बदलें | масштабирование 3D, изменить размер | 3B ölçekleme, boyutlandırma
+server.rack | Serverschrank, Serverrack, Rechenzentrum | サーバーラック, サーバー, データセンター | حامل خوادم, مركز بيانات | सर्वर रैक, डेटा केंद्र | серверная стойка, центр обработки данных | sunucu rafı, veri merkezi
+shield.slash | Schutz deaktivieren, ungeschützt, ohne Schutz | 保護なし, 保護を無効にする | بلا حماية, إيقاف الحماية | असुरक्षित, सुरक्षा बंद | без защиты, отключить защиту | korumasız, korumayı kapat
+signature | Unterschrift, Signatur, unterzeichnen | 署名, サイン, 記名 | توقيع, إمضاء | हस्ताक्षर, दस्तख़त | подпись, подписать | imza, imzala
+sportscourt | Sportplatz, Spielfeld, Sporthalle | スポーツコート, 競技場 | ملعب رياضي, ساحة لعب | खेल मैदान, खेल कोर्ट | спортивная площадка, корт | spor sahası, oyun alanı
+terminal | Terminal, Kommandozeile, Konsole | ターミナル, コマンドライン, 端末 | طرفية, سطر الأوامر | टर्मिनल, कमांड लाइन | терминал, командная строка | terminal, komut satırı
+touchid | Touch ID, Fingerabdruck, Biometrie | Touch ID, 指紋認証, 生体認証 | بصمة الإصبع, تعرف على البصمة | उँगली की छाप, बायोमेट्रिक | Touch ID, отпечаток пальца, биометрия | Touch ID, parmak izi, biyometri
+vision.pro | Vision Pro, räumliches Rechnen, Headset | Vision Pro, 空間コンピューティング, ヘッドセット | فيجن برو, حوسبة مكانية, نظارة | विज़न प्रो, स्थानिक कंप्यूटिंग, हेडसेट | Vision Pro, гарнитура, пространственные вычисления | Vision Pro, uzamsal bilgi işlem, başlık
+wallet.bifold | Geldbörse, Portemonnaie, Brieftasche | 二つ折り財布, 財布, ウォレット | محفظة نقود, محفظة قابلة للطي | बटुआ, पर्स, दो तह वाला बटुआ | кошелёк, бумажник, портмоне | cüzdan, para kesesi
+waveform | Wellenform, Schallwelle, Audiosignal | 波形, 音波, 音声信号 | شكل الموجة, موجة صوتية | तरंग रूप, ध्वनि तरंग | форма волны, звуковая волна | dalga biçimi, ses dalgası
+wifi.router | WLAN-Router, Zugangspunkt, WLAN-Basisstation | Wi-Fiルーター, 無線ルーター | موجّه لاسلكي, راوتر, نقطة اتصال | वाई-फ़ाई राउटर, अभिगम बिंदु | Wi-Fi роутер, маршрутизатор, точка доступа | kablosuz yönlendirici, modem, erişim noktası
