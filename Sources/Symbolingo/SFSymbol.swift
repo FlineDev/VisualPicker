@@ -532,3 +532,9 @@ extension SFSymbol: SearchableOption {
       self.searchTerms + SearchKeywords.keywords(forSymbolNamed: self.rawValue, locale: locale)
    }
 }
+
+extension SFSymbol: KeywordIndexedOption {
+   static var keywordKind: SearchKeywords.Kind { .symbol }
+
+   var keywordKey: String { self.rawValue }
+}

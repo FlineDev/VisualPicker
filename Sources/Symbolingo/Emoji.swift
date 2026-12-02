@@ -3889,3 +3889,9 @@ extension Emoji: ExpressibleByStringLiteral {
       self = Emoji(rawValue: value) ?? .exclamationQuestionMark
    }
 }
+
+extension Emoji: KeywordIndexedOption {
+   static var keywordKind: SearchKeywords.Kind { .emoji }
+
+   var keywordKey: String { self.rawValue }
+}

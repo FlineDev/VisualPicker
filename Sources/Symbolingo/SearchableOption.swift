@@ -27,39 +27,30 @@ public protocol SearchableOption: Identifiable {
 }
 
 extension SearchableOption {
-   public func searchTerms(for locale: Locale) -> [String] {
+   public func searchTerms(for _: Locale) -> [String] {
       self.searchTerms
    }
 
    /// Checks whether this option matches the given search text.
    ///
    /// The search text is split into words. The option matches when every word is the start of one of its search terms.
-   /// The comparison ignores case, diacritics and character width, so "cafe" finds "Café". An empty or blank search text
-   /// matches every option.
+   /// The comparison ignores case, diacritics and character width, so "cafe" finds "Café".
+   /// For built-in options, searches in scripts such as Chinese, Japanese and Thai can match inside a term.
+   /// These searches treat hiragana and katakana as equivalent. Blank search text matches every option.
    ///
    /// Example:
    /// ```swift
    /// SFSymbol.airplane.matches(searchText: "trav pla") // => true
    /// SFSymbol.airplane.matches(searchText: "boat") // => false
+   /// SFSymbol.airplane.matches(searchText: "flugz", locale: Locale(identifier: "de")) // => true
    /// ```
    ///
    /// - Parameters:
    ///   - searchText: The text the user entered.
    ///   - locale: The locale used for the search terms and the comparison. Defaults to the current locale.
-   /// - Returns: `true` if every word of the search text starts one of the search terms.
+   /// - Returns: `true` if every query word matches a search term.
    public func matches(searchText: String, locale: Locale = .current) -> Bool {
-      let words = SearchText.words(of: searchText)
-      guard !words.isEmpty else { return true }
-
-      let terms = self.searchTerms(for: locale)
-      let localeFoldedTerms = terms.map { SearchText.fold($0, locale: locale) }
-      let neutralFoldedTerms = terms.map { SearchText.fold($0, locale: nil) }
-      return words.allSatisfy { word in
-         let localeFoldedWord = SearchText.fold(word, locale: locale)
-         let neutralFoldedWord = SearchText.fold(word, locale: nil)
-         return localeFoldedTerms.contains { $0.hasPrefix(localeFoldedWord) }
-            || neutralFoldedTerms.contains { $0.hasPrefix(neutralFoldedWord) }
-      }
+      SearchQuery(searchText: searchText, locale: locale).matches(self)
    }
 }
 
@@ -73,7 +64,83 @@ extension Sequence where Element: SearchableOption {
    /// let results = SFSymbol.allCases.filtered(by: "weather")
    /// ```
    public func filtered(by searchText: String, locale: Locale = .current) -> [Element] {
-      self.filter { $0.matches(searchText: searchText, locale: locale) }
+      let query = SearchQuery(searchText: searchText, locale: locale)
+      guard !query.isEmpty else { return Array(self) }
+      return self.filter { query.matches($0) }
+   }
+}
+
+/// A search text split into words and folded once, ready to be matched against many options.
+final class SearchQuery {
+   private struct Word {
+      let neutral: String
+      let local: String
+      let matchesInsideTerms: Bool
+   }
+
+   private let words: [Word]
+   private let locale: Locale
+   private lazy var keywordIndex: KeywordIndex = SearchKeywords.index(for: self.locale)
+   private lazy var indexedWords = self.words.map { word in
+      Word(
+         neutral: SearchText.foldKana(word.neutral),
+         local: SearchText.foldKana(word.local),
+         matchesInsideTerms: word.matchesInsideTerms,
+      )
+   }
+
+   init(searchText: String, locale: Locale) {
+      self.locale = locale
+      self.words = SearchText.words(of: searchText).map { word in
+         Word(
+            neutral: SearchText.fold(word, locale: nil),
+            local: SearchText.fold(word, locale: locale),
+            matchesInsideTerms: SearchText.isWrittenWithoutSpaces(word),
+         )
+      }
+   }
+
+   var isEmpty: Bool {
+      self.words.isEmpty
+   }
+
+   func matches(_ option: some SearchableOption) -> Bool {
+      guard !self.words.isEmpty else { return true }
+
+      let terms: FoldedTerms
+      let words: [Word]
+      let matchesInsideTerms: Bool
+      if let indexed = option as? any KeywordIndexedOption {
+         words = self.indexedWords
+         matchesInsideTerms = true
+         terms = self.keywordIndex.foldedTerms(
+            for: indexed.keywordKey,
+            kind: type(of: indexed).keywordKind,
+            englishTerms: indexed.searchTerms,
+         )
+      } else {
+         words = self.words
+         matchesInsideTerms = false
+         let optionTerms = option.searchTerms(for: self.locale)
+         terms = FoldedTerms(
+            neutral: optionTerms.map { SearchText.fold($0, locale: nil) },
+            local: optionTerms.map { SearchText.fold($0, locale: self.locale) },
+         )
+      }
+
+      return words.allSatisfy { word in
+         let inside = matchesInsideTerms && word.matchesInsideTerms
+         return Self.contains(word.neutral, in: terms.neutral, inside: inside)
+            || Self.contains(word.local, in: terms.local, inside: inside)
+      }
+   }
+
+   private static func contains(_ word: String, in terms: [String], inside: Bool) -> Bool {
+      if inside {
+         terms.contains { $0.contains(word) }
+      } else {
+         terms.contains { $0.hasPrefix(word) }
+      }
    }
 }
 
@@ -87,7 +154,33 @@ enum SearchText {
       text.folding(options: [.caseInsensitive, .diacriticInsensitive, .widthInsensitive], locale: locale)
    }
 
+   static func foldKana(_ text: String) -> String {
+      guard text.unicodeScalars.contains(where: { (0x30A1...0x30FA).contains($0.value) }) else { return text }
+      return text.applyingTransform(.hiraganaToKatakana, reverse: true) ?? text
+   }
+
    static func words(of text: String) -> [String] {
       text.components(separatedBy: .whitespacesAndNewlines).filter { !$0.isEmpty }
+   }
+
+   /// Splits terms into words, folds them and removes duplicates, keeping the first occurrence.
+   static func foldedWords(of terms: [String], locale: Locale?) -> [String] {
+      var seen: Set<String> = []
+      return terms.flatMap { self.words(of: self.foldKana(self.fold($0, locale: locale))) }
+         .filter { seen.insert($0).inserted }
+   }
+
+   /// Whether the text contains a character of a script that is written without spaces between words: Chinese,
+   /// Japanese, Thai, Lao, Khmer or Myanmar. A typed word in such a script matches anywhere inside a term.
+   static func isWrittenWithoutSpaces(_ text: String) -> Bool {
+      text.unicodeScalars.contains { scalar in
+         switch scalar.value {
+         case 0x0E00...0x0EFF, 0x1000...0x109F, 0x1780...0x17FF, 0x3040...0x30FF, 0x31F0...0x31FF, 0x3400...0x4DBF,
+            0x4E00...0x9FFF, 0xF900...0xFAFF, 0xFF66...0xFF9F, 0x20000...0x3134F:
+            true
+         default:
+            false
+         }
+      }
    }
 }
