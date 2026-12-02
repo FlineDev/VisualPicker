@@ -8,6 +8,7 @@ The picker filters symbols and emoji as the user types. Built-in options use the
 |---|---|---|---|
 | Blank search | The query contains only whitespace | Every option remains in its original order | `SearchTests.filteredKeepsOrderAndMatchingOptions` |
 | Built-in option | The user types a name or related word | The search uses localized terms and English terms | `LocalizedSearchTests.findsBuiltInEmojiAndSymbols` |
+| Arrow shape | The query includes an arrow direction and a shape | Localized circle and square terms distinguish the arrow variants | `ArrowSearchTests.findsOnlyTheRequestedArrowShape` |
 | Regional language | The locale specifies a supported region | The search applies regional entries over the base language | `LocalizedSearchTests.usesRegionalTermsAndInheritsBaseEntries` |
 | Missing keyword or language | The current keyword file has no applicable entry | English terms remain searchable | `LocalizedSearchTests.usesEnglishWhenTheLanguageOrEntryIsMissing` |
 | First search in a language | A nonblank query checks a built-in option | The search loads the required keyword files and caches them for later searches | `LocalizedSearchTests.keywordFileLoadsOnlyWhenNeededAndIsReused` |
