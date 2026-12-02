@@ -48,12 +48,17 @@ extension SearchableOption {
    ///   - locale: The locale used for the search terms and the comparison. Defaults to the current locale.
    /// - Returns: `true` if every word of the search text starts one of the search terms.
    public func matches(searchText: String, locale: Locale = .current) -> Bool {
-      let searchTokens = SearchText.tokens(of: searchText, locale: locale)
-      guard !searchTokens.isEmpty else { return true }
+      let words = SearchText.words(of: searchText)
+      guard !words.isEmpty else { return true }
 
-      let foldedTerms = self.searchTerms(for: locale).map { SearchText.fold($0, locale: locale) }
-      return searchTokens.allSatisfy { searchToken in
-         foldedTerms.contains { $0.hasPrefix(searchToken) }
+      let terms = self.searchTerms(for: locale)
+      let localeFoldedTerms = terms.map { SearchText.fold($0, locale: locale) }
+      let neutralFoldedTerms = terms.map { SearchText.fold($0, locale: nil) }
+      return words.allSatisfy { word in
+         let localeFoldedWord = SearchText.fold(word, locale: locale)
+         let neutralFoldedWord = SearchText.fold(word, locale: nil)
+         return localeFoldedTerms.contains { $0.hasPrefix(localeFoldedWord) }
+            || neutralFoldedTerms.contains { $0.hasPrefix(neutralFoldedWord) }
       }
    }
 }
@@ -73,14 +78,16 @@ extension Sequence where Element: SearchableOption {
 }
 
 /// Normalizes text for search, so that case, diacritics and character width do not matter.
+///
+/// Matching compares the text folded with the search locale and, as a fallback, folded without a locale. The fallback
+/// is needed because locale-specific case folding changes English terms: in Turkish, "Ice" folds to "ıce" with a dotless
+/// "ı", which the typed "ice" would not match.
 enum SearchText {
-   static func fold(_ text: String, locale: Locale) -> String {
+   static func fold(_ text: String, locale: Locale?) -> String {
       text.folding(options: [.caseInsensitive, .diacriticInsensitive, .widthInsensitive], locale: locale)
    }
 
-   static func tokens(of text: String, locale: Locale) -> [String] {
-      text.components(separatedBy: .whitespacesAndNewlines)
-         .filter { !$0.isEmpty }
-         .map { self.fold($0, locale: locale) }
+   static func words(of text: String) -> [String] {
+      text.components(separatedBy: .whitespacesAndNewlines).filter { !$0.isEmpty }
    }
 }

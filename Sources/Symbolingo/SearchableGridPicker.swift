@@ -87,14 +87,16 @@ public struct SearchableGridPicker<Option: SearchableOption>: View {
       }
       .buttonStyle(.plain)
       .navigationDestination(isPresented: self.$showPicker) {
+         let filteredOptions = self.filteredOptions
+
          Group {
-            if self.filteredOptions.isEmpty {
+            if filteredOptions.isEmpty {
                ContentUnavailableView.search(text: self.searchText)
                .frame(maxHeight: .infinity, alignment: .center)
             } else {
                ScrollView {
                   LazyVGrid(columns: [GridItem(.adaptive(minimum: Platform.value(default: 44, mac: 38, vision: 60)))]) {
-                     ForEach(self.filteredOptions) { option in
+                     ForEach(filteredOptions) { option in
                         Button {
                            self.selection = option
                            self.showPicker = false

@@ -47,6 +47,15 @@ struct SearchTests {
    }
 
    @Test
+   func englishTermsWithCapitalIAreFoundInTurkish() {
+      let turkish = Locale(identifier: "tr")
+      let ufo = Fruit(id: "🛸", searchTerms: ["UFO", "Ice"])
+      #expect(ufo.matches(searchText: "ice", locale: turkish))
+      #expect(ufo.matches(searchText: "ICE", locale: turkish))
+      #expect(ufo.matches(searchText: "ufo", locale: turkish))
+   }
+
+   @Test
    func extraSpacesBetweenWordsAreIgnored() {
       #expect(self.apple.matches(searchText: "  red   apple ", locale: self.english))
    }
