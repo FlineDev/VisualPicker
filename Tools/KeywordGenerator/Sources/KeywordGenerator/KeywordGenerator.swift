@@ -77,7 +77,7 @@ struct Generator {
       var resolvedEmoji: [String: [String: [String]]] = [:]
       var resolvedSymbols: [String: [String: [String]]] = [:]
       var resolvedExtras: [String: [String: [String]]] = [:]
-      var report: [(id: String, plain: Int, compressed: Int, symbols: Int, emoji: Int)] = []
+      var report: [(id: String, plain: Int, bundled: Int, symbols: Int, emoji: Int)] = []
       var problems: [String] = []
       var output: [String: Data] = [:]
 
@@ -137,10 +137,11 @@ struct Generator {
 
          let plain = Data((lines.joined(separator: "\n") + "\n").utf8)
          let compressed = try (plain as NSData).compressed(using: .lzfse) as Data
-         output[language.id] = compressed
+         let bundled = compressed.base64EncodedData()
+         output[language.id] = bundled
 
          let symbolLines = lines.filter { $0.hasPrefix("S\t") }.count
-         report.append((language.id, plain.count, compressed.count, symbolLines, lines.count - symbolLines))
+         report.append((language.id, plain.count, bundled.count, symbolLines, lines.count - symbolLines))
       }
 
       if !problems.isEmpty {
@@ -150,15 +151,15 @@ struct Generator {
       }
 
       try FileManager.default.createDirectory(at: self.outputFolder, withIntermediateDirectories: true)
-      for (id, compressed) in output {
-         try compressed.write(to: self.outputFolder.appending(path: "\(id).lzfse"), options: .atomic)
+      for (id, bundled) in output {
+         try bundled.write(to: self.outputFolder.appending(path: "\(id).keywords"), options: .atomic)
       }
 
-      print("file\tplain bytes\tcompressed bytes\tsymbol entries\temoji entries")
+      print("file\tplain bytes\tbundled bytes\tsymbol entries\temoji entries")
       for row in report {
-         print("\(row.id)\t\(row.plain)\t\(row.compressed)\t\(row.symbols)\t\(row.emoji)")
+         print("\(row.id)\t\(row.plain)\t\(row.bundled)\t\(row.symbols)\t\(row.emoji)")
       }
-      print("total\t\(report.map(\.plain).reduce(0, +))\t\(report.map(\.compressed).reduce(0, +))")
+      print("total\t\(report.map(\.plain).reduce(0, +))\t\(report.map(\.bundled).reduce(0, +))")
 
       for language in languages where language.parent == nil {
          let covered = resolvedEmoji[language.id]?.count ?? 0

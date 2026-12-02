@@ -8,7 +8,7 @@ From the repository root, extract [CLDR 49](https://cldr.unicode.org/index/downl
 swift run --package-path Tools/KeywordGenerator KeywordGenerator /path/to/cldr/common
 ```
 
-The generator reads the `annotations` and `annotationsDerived` folders. It looks up each emoji in the library by its Unicode characters, with or without the emoji variation selector. It writes one LZFSE-compressed UTF-8 file per search language. Regional files contain the entries that differ from their base language.
+The generator reads the `annotations` and `annotationsDerived` folders. It looks up each emoji in the library by its Unicode characters, with or without the emoji variation selector. It writes one keyword file per search language. Each file stores LZFSE-compressed UTF-8 as Base64 text, so an ordinary SwiftPM checkout contains the resources. Regional files contain the entries that differ from their base language.
 
 `SymbolKeywords/Concepts.txt` maps each SF Symbol to related CLDR concepts. The first emoji supplies a direct match. Prefix a concept with `@` to use only its CLDR short name. A dash delegates the direct match to `Direct-*.txt`, where each column holds a language's own labels. Individual language files can add terms and regional names. The generator fails if any symbol lacks a direct match in a supported language or its parent.
 
