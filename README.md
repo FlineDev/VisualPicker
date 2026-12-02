@@ -1,36 +1,34 @@
+<img src="https://raw.githubusercontent.com/FlineDev/Symbolingo/main/Images/Symbolingo.png" width="256" />
+
+[![](https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2FFlineDev%2FSymbolingo%2Fbadge%3Ftype%3Dswift-versions)](https://swiftpackageindex.com/FlineDev/Symbolingo)
+[![](https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2FFlineDev%2FSymbolingo%2Fbadge%3Ftype%3Dplatforms)](https://swiftpackageindex.com/FlineDev/Symbolingo)
+
 # Symbolingo
 
 Search SF Symbols and emoji in every language your app speaks.
 
-Symbolingo lets users pick an SF Symbol or an emoji by searching for it. It comes with two ready-made sets of options and a SwiftUI picker that shows them in a searchable grid:
+## Overview
 
-- `SFSymbol`: 238 commonly used SF Symbols
-- `Emoji`: 1,868 emoji
-- `SearchableGridPicker`: a form row that opens a searchable grid of options
+Many apps let users give a category, a list or a habit its own icon. Building that picker is more work than it looks:
+- SF Symbols have technical names like `cloud.heavyrain`, which users never type
+- An emoji keyboard is not available on every platform, and not inside a form
+- Users search in their own language, not in English
 
-Symbolingo has no dependencies and supports iOS 18, macOS 15, tvOS 18, visionOS 2 and watchOS 11 or later.
+Symbolingo gives you a ready-made picker for SwiftUI, two curated sets of options with search terms, and a search that ignores case, accents and character width. It has no dependencies and supports iOS 18, macOS 15, tvOS 18, visionOS 2 and watchOS 11 or later.
 
+## Getting Started
 
-## Installation
-
-Add the package to your `Package.swift`:
+Add the package with Swift Package Manager:
 
 ```swift
-dependencies: [
-   .package(url: "https://github.com/FlineDev/Symbolingo.git", from: "1.0.0"),
-]
+.package(url: "https://github.com/FlineDev/Symbolingo.git", from: "1.0.0")
 ```
 
-Then add `Symbolingo` to the dependencies of your target. In Xcode, choose File > Add Package Dependencies… and enter the URL above.
-
-
-## Usage
-
-### Let users pick a symbol or an emoji
+Then add `Symbolingo` to your target's dependencies. In Xcode, use *File > Add Package Dependencies…* and enter the URL above.
 
 ```swift
-import Symbolingo
 import SwiftUI
+import Symbolingo
 
 struct CategoryForm: View {
    @State private var symbol: SFSymbol?
@@ -47,39 +45,52 @@ struct CategoryForm: View {
 }
 ```
 
-The picker shows the current selection in the form. Tapping it opens a grid with a search field. The picker opens its grid with a navigation link, so place it inside a `NavigationStack`.
+The picker shows the current selection as a row in your form. Tapping it opens a grid with a search field. It opens the grid with a navigation link, so place it inside a `NavigationStack`.
 
-### Show a selection
+[Read more about Getting Started →](https://swiftpackageindex.com/FlineDev/Symbolingo/documentation/symbolingo/getting-started)
 
-Both option types are `Codable`, so you can store the selection directly. Use `view` to show it:
+## Features
+
+### Picking SF Symbols
+
+`SFSymbol` holds 238 commonly used SF Symbols, from `airplane` to `zzz`. Each one comes with search terms that describe what it means, not what it is called, so "weather" finds the clouds, the umbrella and the tornado:
 
 ```swift
-struct CategoryRow: View {
-   let symbol: SFSymbol
-   let emoji: Emoji
-
-   var body: some View {
-      HStack {
-         self.symbol.view  // the SF Symbol as an image
-         Image(systemName: self.symbol.rawValue)  // or use the symbol name yourself
-         Text(self.emoji.rawValue)  // the emoji character, for example "🚀"
-      }
-   }
-}
+SFSymbol.cloudRain.searchTerms  // ["rain", "weather", "cloud", "shower"]
+SFSymbol.cloudRain.rawValue     // "cloud.rain", the name for Image(systemName:)
 ```
 
-### Search without the picker
+`SFSymbol` is `Codable`, so you can store the selection directly in your model.
 
-The search is also available on its own, for example to filter your own list:
+[Read more about Picking SF Symbols →](https://swiftpackageindex.com/FlineDev/Symbolingo/documentation/symbolingo/picking-sf-symbols)
+
+### Picking Emoji
+
+`Emoji` holds 1,868 emoji with their names and related words. You can also create one from a string literal:
+
+```swift
+let medal: Emoji = "🥇"   // .firstPlaceMedal
+Emoji.rocket.searchTerms  // ["rocket", "launch", "ship", …, "space", "fly"]
+```
+
+<img src="https://raw.githubusercontent.com/FlineDev/Symbolingo/main/Sources/Symbolingo/Symbolingo.docc/Resources/EmojiSearch.gif" width="320" />
+
+[Read more about Picking Emoji →](https://swiftpackageindex.com/FlineDev/Symbolingo/documentation/symbolingo/picking-emoji)
+
+### Searching
+
+The search splits the text into words. An option matches when every word is the start of one of its search terms, so "trav pla" finds the airplane symbol. Case, accents and character width do not matter, so "cafe" also finds "Café". You can use the same search without the picker:
 
 ```swift
 let results = SFSymbol.allCases.filtered(by: "weather")
-let matches = Emoji.rocket.matches(searchText: "spa")
+let isMatch = Emoji.rocket.matches(searchText: "spa")  // true
 ```
 
-The search text is split into words. An option matches when every word is the start of one of its search terms, so "trav pla" finds the airplane symbol. Case, diacritics and character width do not matter, so "cafe" also finds "Café".
+The built-in search terms are English for now. The search already asks every option for the terms of the user's language, so search terms in more languages can be added without changing your code.
 
-### Make your own options searchable
+[Read more about Localized Search →](https://swiftpackageindex.com/FlineDev/Symbolingo/documentation/symbolingo/localized-search)
+
+### Your Own Searchable Options
 
 Conform any type to `SearchableOption` to show it in a `SearchableGridPicker`:
 
@@ -93,24 +104,26 @@ struct Fruit: SearchableOption {
    }
 }
 
-let fruits = [
-   Fruit(id: "🍎", searchTerms: ["apple", "red"]),
-   Fruit(id: "🍌", searchTerms: ["banana", "yellow"]),
-]
+SearchableGridPicker(
+   title: "Fruit",
+   options: [Fruit(id: "🍎", searchTerms: ["apple", "red"]), Fruit(id: "🍌", searchTerms: ["banana", "yellow"])],
+   selection: self.$fruit
+)
 ```
 
-To add search terms in other languages, implement `searchTerms(for locale: Locale)`. The picker passes the locale of the SwiftUI environment.
-
-
-## Search languages
-
-The search terms of `SFSymbol` and `Emoji` are English for now. Keywords for the other languages are on their way.
-
+[Read more about Building Your Own Searchable Picker →](https://swiftpackageindex.com/FlineDev/Symbolingo/documentation/symbolingo/building-your-own-searchable-picker)
 
 ## Documentation
 
-The full documentation is in the DocC catalog of the package. In Xcode, choose Product > Build Documentation.
+Learn how to make the most of Symbolingo in the documentation, with guides for each feature:
 
+[📖 Open Symbolingo Documentation](https://swiftpackageindex.com/FlineDev/Symbolingo/documentation/symbolingo)
+
+## Contributing
+
+Contributions are welcome, especially better search terms and more symbols or emoji.
+
+Please feel free to submit a Pull Request. For bigger changes, please open an issue first to discuss what you would like to change.
 
 ## License
 
