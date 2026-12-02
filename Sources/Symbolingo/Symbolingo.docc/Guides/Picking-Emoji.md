@@ -8,7 +8,7 @@ Let users choose an emoji right inside a form, on every platform.
 
 ## Overview
 
-The emoji keyboard is not available everywhere: there is none on tvOS and watchOS, and on other platforms users have to know how to open it inside a text field. ``Emoji`` holds 1,868 emoji with their names and related words, ready for a ``SearchableGridPicker``:
+The emoji keyboard is not available everywhere: there is none on tvOS, and on other platforms users have to know how to open it inside a text field. ``Emoji`` holds 1,868 emoji with their names and related words, ready for a ``SearchableGridPicker``:
 
 ```swift
 SearchableGridPicker(title: "Emoji", options: Emoji.allCases, selection: self.$emoji)

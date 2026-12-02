@@ -5,7 +5,7 @@
 
 # Symbolingo
 
-Search SF Symbols and emoji in every language your app speaks.
+Let users pick SF Symbols and emoji by searching for what they mean.
 
 ## Overview
 
@@ -14,7 +14,7 @@ Many apps let users give a category, a list or a habit its own icon. Building th
 - An emoji keyboard is not available on every platform, and not inside a form
 - Users search in their own language, not in English
 
-Symbolingo gives you a ready-made picker for SwiftUI, two curated sets of options with search terms, and a search that ignores case, accents and character width. It has no dependencies and supports iOS 18, macOS 15, tvOS 18, visionOS 2 and watchOS 11 or later.
+Symbolingo gives you a ready-made picker for SwiftUI, two curated sets of options with search terms, and a search that ignores case, accents and character width. The built-in search terms are English for now, and the search is ready for terms in more languages. It has no dependencies and supports iOS 18, macOS 15, tvOS 18, visionOS 2 and watchOS 11 or later.
 
 ## Getting Started
 
