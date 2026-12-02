@@ -12,7 +12,7 @@ Every ``SearchableGridPicker`` filters its options with the same rules. You can 
 
 ### How Matching Works
 
-The search text is split into words at spaces and line breaks. An option matches when every word is the start of at least one of its search terms:
+The search splits the query at whitespace. Every query word must match a search term. In languages that separate words with spaces, a word matches the start of a term:
 
 ```swift
 SFSymbol.airplane.searchTerms                   // ["flight", "travel", "plane", "transportation", "journey"]
@@ -22,7 +22,7 @@ SFSymbol.airplane.matches(searchText: "lane")      // false: only the start of a
 SFSymbol.airplane.matches(searchText: "trav boat") // false: "boat" starts no term
 ```
 
-The comparison ignores case, accents and character width. "cafe" finds "Café", and the full-width "ｃａｆｅ" that some Asian keyboards type finds it too. An empty or blank search text matches every option.
+The comparison ignores case, accents and character width. "cafe" and "ｃａｆｅ" both find "Café". A blank query matches every option. For built-in options, searches in scripts such as Chinese, Japanese and Thai can match inside a term. Hiragana and katakana also match each other.
 
 To filter a whole list, use `filtered(by:locale:)`. It keeps the order of the options:
 
@@ -32,9 +32,17 @@ let results = SFSymbol.allCases.filtered(by: "weather")
 
 ### The Search Language
 
-The search asks each option for its search terms in the language of the search, through ``SearchableOption/searchTerms(for:)``. ``SearchableGridPicker`` passes the locale of the SwiftUI environment, so the search follows the app's language, also when you set the locale for a part of your app with `.environment(\.locale, …)`. Outside a view, `matches(searchText:locale:)` and `filtered(by:locale:)` use the current locale unless you pass one.
+``SearchableGridPicker`` passes the locale of the SwiftUI environment, so the search follows the app's language, also when you set the locale for a part of your app with `.environment(\.locale, …)`. Outside a view, `matches(searchText:locale:)` and `filtered(by:locale:)` use the current locale unless you pass one.
 
-The built-in search terms of ``SFSymbol`` and ``Emoji`` are English for now. Because the search already asks for the terms of the user's language, search terms in more languages can be added in a later version without changes to your code.
+Built-in ``SFSymbol`` and ``Emoji`` options have search terms for all 57 iOS language variants. The search always includes English. It uses regional overrides where available, with terms from the base language for entries without an override. If an emoji has no local keywords, it remains searchable in English.
+
+```swift
+SFSymbol.chartPie.matches(searchText: "kreisdiag", locale: Locale(identifier: "de")) // true
+Emoji.catFace.matches(searchText: "ねこ", locale: Locale(identifier: "ja"))          // true
+Emoji.bus.matches(searchText: "autocarro", locale: Locale(identifier: "pt-PT"))      // true
+```
+
+Search runs offline. The package loads the keyword files for a language on the first search that needs them, then reuses them. Emoji search terms come from [Unicode CLDR](https://cldr.unicode.org). SF Symbol terms combine curated labels and related concepts.
 
 ### Search Terms in Your Language
 

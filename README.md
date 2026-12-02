@@ -5,7 +5,7 @@
 
 # Symbolingo
 
-Let users pick SF Symbols and emoji by searching for what they mean.
+Search SF Symbols and emoji in every language your app speaks.
 
 ## Overview
 
@@ -14,7 +14,7 @@ Many apps let users give a category, a list or a habit its own icon. Building th
 - An emoji keyboard is not available on every platform, and not inside a form
 - Users search in their own language, not in English
 
-Symbolingo gives you a ready-made picker for SwiftUI, two curated sets of options with search terms, and a search that ignores case, accents and character width. The built-in search terms are English for now, and the search is ready for terms in more languages. It has no dependencies and supports iOS 18, macOS 15, tvOS 18, visionOS 2 and watchOS 11 or later.
+Symbolingo gives you a ready-made picker for SwiftUI, two curated sets of options with search terms, and a search that ignores case, accents and character width. Built-in options have search terms for all 57 iOS language variants. It has no dependencies and supports iOS 18, macOS 15, tvOS 18, visionOS 2 and watchOS 11 or later.
 
 ## Getting Started
 
@@ -86,7 +86,7 @@ let results = SFSymbol.allCases.filtered(by: "weather")
 let isMatch = Emoji.rocket.matches(searchText: "spa")  // true
 ```
 
-The built-in search terms are English for now. The search already asks every option for the terms of the user's language, so search terms in more languages can be added without changing your code.
+The picker searches in the SwiftUI environment locale and in English. For example, "kreisdiag" finds the pie chart symbol in German, and "ねこ" finds the cat face emoji in Japanese. Regional terms such as "autocarro" for Portuguese in Portugal work too.
 
 [Read more about Localized Search →](https://swiftpackageindex.com/FlineDev/Symbolingo/documentation/symbolingo/localized-search)
 
@@ -121,7 +121,7 @@ Learn how to make the most of Symbolingo in the documentation, with guides for e
 
 ## Contributing
 
-Contributions are welcome, especially better search terms and more symbols or emoji.
+Contributions are welcome, especially better search terms and more symbols or emoji. See the [keyword generator](Tools/KeywordGenerator/README.md) to update the bundled search terms.
 
 Please feel free to submit a Pull Request. For bigger changes, please open an issue first to discuss what you would like to change.
 
