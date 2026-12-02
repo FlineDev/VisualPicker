@@ -1,19 +1,27 @@
 import SwiftUI
 
-/// A customizable grid picker that allows users to search and select from a grid of options.
-/// Each option conforms to `SearchableOption` and can be filtered using a search bar.
+/// A form row that lets users pick one option from a searchable grid.
 ///
-/// This component is useful for building searchable, grid-based selection interfaces such as emoji pickers
-/// or icon selectors in apps.
+/// The row shows the title and the current selection, or "None" while nothing is selected. Tapping it opens a grid of all
+/// options with a search field. Tapping an option selects it and closes the grid. The search follows the rules of
+/// ``SearchableOption/matches(searchText:locale:)`` in the locale of the SwiftUI environment.
 ///
-/// - Example:
-///   An emoji picker that lets users search for emojis based on terms like "hands", "eyes", etc.
-///   Users can select one emoji from the displayed grid of options.
+/// The picker opens the grid with a navigation link, so place it inside a `NavigationStack`.
 ///
-/// - Parameters:
-///   - title: A localized title for the picker.
-///   - options: An array of selectable options conforming to `SearchableOption`.
-///   - selection: A binding to the currently selected option.
+/// Example:
+/// ```swift
+/// struct CategoryForm: View {
+///    @State private var symbol: SFSymbol?
+///
+///    var body: some View {
+///       NavigationStack {
+///          Form {
+///             SearchableGridPicker(title: "Symbol", options: SFSymbol.allCases, selection: self.$symbol)
+///          }
+///       }
+///    }
+/// }
+/// ```
 public struct SearchableGridPicker<Option: SearchableOption>: View {
    let title: LocalizedStringKey
    var options: [Option]
@@ -48,6 +56,7 @@ public struct SearchableGridPicker<Option: SearchableOption>: View {
       self._selection = selection
    }
 
+   /// The row with the title and the selection, which opens the searchable grid when tapped.
    public var body: some View {
       Button {
          self.showPicker = true

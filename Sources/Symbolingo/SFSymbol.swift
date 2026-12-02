@@ -1,7 +1,16 @@
 import SwiftUI
 
-/// An enum representing a selection of various SF Symbols. Each case is an SF Symbol with a specific meaning.
-/// This type is designed to be used in a ``SearchableGridPicker``.
+/// A curated set of 238 commonly used SF Symbols, each with search terms about its meaning.
+///
+/// The raw value of each case is the SF Symbol name, ready for `Image(systemName:)`. Show the symbols in a
+/// ``SearchableGridPicker`` to let users pick one by searching for what it means.
+///
+/// Example:
+/// ```swift
+/// SearchableGridPicker(title: "Symbol", options: SFSymbol.allCases, selection: self.$symbol)
+///
+/// Image(systemName: SFSymbol.cloudRain.rawValue)  // shows "cloud.rain"
+/// ```
 public enum SFSymbol: String, CaseIterable, Codable, Hashable, Sendable {
    case airplane = "airplane"
    case airplaneArrival = "airplane.arrival"
@@ -244,6 +253,7 @@ public enum SFSymbol: String, CaseIterable, Codable, Hashable, Sendable {
 }
 
 extension SFSymbol: SearchableOption {
+   /// The SF Symbol itself, which identifies it in a grid.
    public var id: Self { self }
 
    /// A SwiftUI view that displays the SF Symbol in a large font size.

@@ -1,6 +1,16 @@
 import SwiftUI
 
-/// An enum representing a variety of emoji characters. Each case is an emoji with a specific meaning. This type is designed to be used in a ``SearchableGridPicker``.
+/// A set of 1,868 emoji, each with its name and related words as search terms.
+///
+/// The raw value of each case is the emoji character. Show the emoji in a ``SearchableGridPicker`` to let users pick one
+/// on every platform, also where no emoji keyboard is available.
+///
+/// Example:
+/// ```swift
+/// SearchableGridPicker(title: "Emoji", options: Emoji.allCases, selection: self.$emoji)
+///
+/// let medal: Emoji = "🥇"  // .firstPlaceMedal
+/// ```
 public enum Emoji: String, CaseIterable, Codable, Hashable, Sendable {
    case firstPlaceMedal = "🥇"
    case secondPlaceMedal = "🥈"
@@ -1873,6 +1883,7 @@ public enum Emoji: String, CaseIterable, Codable, Hashable, Sendable {
 }
 
 extension Emoji: SearchableOption {
+   /// The emoji itself, which identifies it in a grid.
    public var id: Self { self }
 
    /// A SwiftUI view that displays the emoji in a large font size.
