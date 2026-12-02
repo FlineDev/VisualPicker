@@ -2,53 +2,49 @@
 
 Search SF Symbols and emoji in every language your app speaks.
 
+@Metadata {
+   @PageImage(purpose: icon, source: "Symbolingo")
+}
+
 ## Overview
 
-Symbolingo lets users pick an SF Symbol or an emoji by searching for it. It comes with two ready-made sets of options, ``SFSymbol`` and ``Emoji``, and a ``SearchableGridPicker`` that shows them in a searchable grid.
+Many apps let users give a category, a list or a habit its own icon. Building that picker is more work than it looks:
+- SF Symbols have technical names like `cloud.heavyrain`, which users never type
+- An emoji keyboard is not available on every platform, and not inside a form
+- Users search in their own language, not in English
+
+Symbolingo gives you a ready-made picker for SwiftUI, two curated sets of options with search terms, and a search that ignores case, accents and character width. It has no dependencies.
 
 ```swift
-import Symbolingo
-import SwiftUI
+SearchableGridPicker(title: "Symbol", options: SFSymbol.allCases, selection: self.$symbol)
+```
 
-struct CategoryForm: View {
-   @State private var symbol: SFSymbol?
-   @State private var emoji: Emoji?
+## Guides
 
-   var body: some View {
-      NavigationStack {
-         Form {
-            SearchableGridPicker(title: "Symbol", options: SFSymbol.allCases, selection: self.$symbol)
-            SearchableGridPicker(title: "Emoji", options: Emoji.allCases, selection: self.$emoji)
-         }
-      }
-   }
+@Links(visualStyle: detailedGrid) {
+   - <doc:Getting-Started>
+   - <doc:Picking-SF-Symbols>
+   - <doc:Picking-Emoji>
+   - <doc:Localized-Search>
+   - <doc:Building-Your-Own-Searchable-Picker>
 }
-```
-
-The picker opens its grid with a navigation link, so place it inside a `NavigationStack`.
-
-### How the search works
-
-The search text is split into words. An option matches when every word is the start of one of its search terms, so "trav pla" finds the airplane symbol. Case, diacritics and character width do not matter, so "cafe" also finds "Café".
-
-You can use the same search without the picker, for example in your own list:
-
-```swift
-let results = SFSymbol.allCases.filtered(by: "weather")
-```
-
-### Your own options
-
-Conform any type to ``SearchableOption`` to show it in a ``SearchableGridPicker``. Provide a view and the search terms. To add terms in other languages, implement ``SearchableOption/searchTerms(for:)``.
 
 ## Topics
 
-### Picking an Option
+### Essentials
 
+- <doc:Getting-Started>
 - ``SearchableGridPicker``
-- ``SearchableOption``
 
 ### Built-in Options
 
+- <doc:Picking-SF-Symbols>
+- <doc:Picking-Emoji>
 - ``SFSymbol``
 - ``Emoji``
+
+### Searching
+
+- <doc:Localized-Search>
+- <doc:Building-Your-Own-Searchable-Picker>
+- ``SearchableOption``
