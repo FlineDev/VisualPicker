@@ -1,8 +1,8 @@
 # A symbol, followed by fitting CLDR emoji concepts. A leading @ uses only the CLDR short name.
 # The first concept supplies a direct match. A dash means the locale lists supply the direct match.
 airplane: ✈️ 🛩️ @🧳 @🛂
-airplane.arrival: 🛬 @🛂 @🧳
-airplane.departure: 🛫 @🧳 @🛂
+airplane.arrival: @🛬 @🛂 @🧳
+airplane.departure: @🛫 @🧳 @🛂
 alarm: ⏰ @⏲️ @🔔
 alt: - @⌨️
 ant: 🐜 @🐞 @🪲
@@ -31,10 +31,10 @@ atom: ⚛️
 bag: 🛍️ 👜 @🛒
 bandage: 🩹 @🩺
 barcode: - @🏷️
-battery.100: 🔋 @⚡
+battery.100: 🔋
 bed.double: 🛏️ @😴 @🏨
 bell: 🔔 @⏰
-bell.badge: - 🔔 @⏰
+bell.badge: - @🔔
 bell.slash: 🔕
 bin.xmark: - @🗑️
 birthday.cake: 🎂 @🎁 @🎉
@@ -48,14 +48,14 @@ bubble.middle.bottom: 🗨️ @💬
 bubble.right: 💬 @🗨️
 building.columns: 🏛️ @🏦
 calendar: 📅 🗓️
-calendar.badge.clock: - @📅 @🕒
+calendar.badge.clock: - @📅
 calendar.badge.exclamationmark: - @📅 @❗
 camera: 📷 📸
 candybarphone: - @📱 @☎️
 car: 🚗 🚘 @🛣️
 cart: 🛒 @🛍️
 chart.bar: 📊 @📈
-chart.pie: - @📊
+chart.pie: -
 checkmark: ✔️ ☑️ ✅
 checkmark.circle: ✅ @✔️
 checkmark.square: ☑️ @✔️
@@ -128,7 +128,7 @@ icloud: - @☁️
 infinity: ♾️
 ipad: - @📱
 iphone: - 📱
-key: 🔑 🗝️
+key: 🔑 @🗝️
 keyboard: ⌨️
 laptopcomputer: 💻
 laser.burst: -
@@ -140,7 +140,7 @@ list.bullet: - @📝
 location: - @🧭 @📍
 location.circle: - @🧭 @📍
 lock: 🔒 @🔐
-lock.open: 🔓
+lock.open: @🔓
 macbook: - @💻
 magnifyingglass: 🔍 🔎
 mail: 📫 📪 📬 @✉️
@@ -164,13 +164,13 @@ opticaldisc: 💿 📀
 paintbrush: 🖌️ @🎨
 paintpalette: 🎨 @🖌️
 paperclip: 📎 🖇️
-paperplane: - @✉️ @🛫
+paperplane: - @✉️
 parkingsign: 🅿️ @🚗
 pawprint: 🐾 @🐕 @🐈
 pencil: ✏️ @📝
 person: 🧍 @👤
 person.2: 👥 @🫂
-person.3: - @👥
+person.3: -
 person.circle: 👤 @🧍
 phone: ☎️ 📞
 phone.arrow.up.right: - @📞
@@ -216,7 +216,7 @@ sunrise: 🌅 🌄
 sunset: 🌇
 tag: 🏷️
 target: 🎯
-terminal: - @💻
+terminal: -
 thermometer: 🌡️
 ticket: 🎫 🎟️
 timer: ⏲️
@@ -229,10 +229,10 @@ tv: 📺
 umbrella: ☂️ ☔
 vision.pro: - @🥽
 video: 📹 🎥
-wallet.bifold: - @💳 @💵
+wallet.bifold: - @💳
 wand.and.stars: 🪄 @✨
 waveform: - @🎵 @🎙️
-wifi: 🛜
+wifi: @🛜
 wifi.router: - @🛜
 wind: 💨 🌬️
 wrench: 🔧 @🛠️
