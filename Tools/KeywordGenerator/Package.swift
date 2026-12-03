@@ -4,11 +4,11 @@ import PackageDescription
 let package = Package(
    name: "KeywordGenerator",
    platforms: [.macOS(.v15)],
-   dependencies: [.package(name: "Symbolingo", path: "../..")],
+   dependencies: [.package(name: "VisualPicker", path: "../..")],
    targets: [
       .executableTarget(
          name: "KeywordGenerator",
-         dependencies: [.product(name: "Symbolingo", package: "Symbolingo")]
+         dependencies: [.product(name: "VisualPicker", package: "VisualPicker")]
       )
    ]
 )

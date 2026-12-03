@@ -2,6 +2,10 @@
 
 The picker filters symbols and emoji as the user types. Built-in options use the app's search language and English. Custom options supply their own search terms.
 
+## Picker inputs
+
+The `VisualPicker` product imports as `VisualPicker`. A picker accepts a typed preset (`.emoji` or `.sfSymbols`) or an array of options conforming to `VisualPickerOption`. The selection uses the same item type. Custom options and subsets use the array initializer, including when the array is empty. The bundled item types live under `VisualSet` and keep their stored raw values.
+
 ## Behavior
 
 | Situation | Trigger | Result | Test |
@@ -47,7 +51,8 @@ sequenceDiagram
 
 ## Anchors
 
-- `Sources/Symbolingo/SearchableGridPicker.swift:SearchableGridPicker`
-- `Sources/Symbolingo/SearchableOption.swift:SearchQuery`
-- `Sources/Symbolingo/SearchKeywords.swift:SearchKeywords`
-- `Tests/SymbolingoTests/LocalizedSearchTests.swift:LocalizedSearchTests`
+- `Sources/VisualPicker/VisualSet.swift:VisualSet.Options`
+- `Sources/VisualPicker/VisualPicker.swift:VisualPicker`
+- `Sources/VisualPicker/VisualPickerOption.swift:SearchQuery`
+- `Sources/VisualPicker/SearchKeywords.swift:SearchKeywords`
+- `Tests/VisualPickerTests/LocalizedSearchTests.swift:LocalizedSearchTests`

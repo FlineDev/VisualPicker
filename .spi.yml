@@ -1,5 +1,5 @@
 version: 1
 builder:
   configs:
-    - documentation_targets: [Symbolingo]
+    - documentation_targets: [VisualPicker]
       swift_version: 6.4

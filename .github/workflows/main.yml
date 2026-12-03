@@ -19,7 +19,7 @@ jobs:
         run: sudo xcode-select -s /Applications/Xcode_27.2.app
 
       - name: Build for ${{ matrix.platform }}
-        run: xcodebuild -scheme Symbolingo -destination 'generic/platform=${{ matrix.platform }}' CODE_SIGNING_ALLOWED=NO build
+        run: xcodebuild -scheme VisualPicker -destination 'generic/platform=${{ matrix.platform }}' CODE_SIGNING_ALLOWED=NO build
 
   test-macos:
     runs-on: xcode-27

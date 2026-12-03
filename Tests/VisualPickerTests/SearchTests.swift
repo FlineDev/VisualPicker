@@ -2,10 +2,10 @@ import Foundation
 import SwiftUI
 import Testing
 
-@testable import Symbolingo
+@testable import VisualPicker
 
 struct SearchTests {
-   struct Fruit: SearchableOption {
+   struct Fruit: VisualPickerOption {
       let id: String
       let searchTerms: [String]
       var localizedTerms: [String: [String]] = [:]

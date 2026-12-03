@@ -1,6 +1,6 @@
 # Keyword Generator
 
-This SwiftPM executable builds the keyword resources that Symbolingo ships. The library product does not depend on the executable.
+This SwiftPM executable builds the keyword resources that VisualPicker ships. The library product does not depend on the executable.
 
 From the repository root, extract [CLDR 49](https://cldr.unicode.org/index/downloads) and run:
 

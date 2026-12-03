@@ -1,7 +1,7 @@
 import Foundation
-import Symbolingo
+import VisualPicker
 
-/// Generates the keyword files in `Sources/Symbolingo/Keywords` from Unicode CLDR annotations (emoji) and the word lists
+/// Generates the keyword files in `Sources/VisualPicker/Keywords` from Unicode CLDR annotations (emoji) and the word lists
 /// in `SymbolKeywords` (SF Symbols).
 ///
 /// Usage, from the repository root:
@@ -22,7 +22,7 @@ struct KeywordGenerator {
       let generator = Generator(
          cldrFolder: URL(filePath: cldrPath),
          symbolKeywordsFolder: repositoryRoot.appending(path: "Tools/KeywordGenerator/SymbolKeywords"),
-         outputFolder: repositoryRoot.appending(path: "Sources/Symbolingo/Keywords")
+         outputFolder: repositoryRoot.appending(path: "Sources/VisualPicker/Keywords")
       )
       try generator.run()
    }
@@ -60,9 +60,9 @@ struct Generator {
    let outputFolder: URL
 
    func run() throws {
-      let symbolNames = SFSymbol.allCases.map(\.rawValue)
+      let symbolNames = VisualSet.SFSymbol.allCases.map(\.rawValue)
       let knownNames = Set(symbolNames)
-      let emoji = Emoji.allCases.map(\.rawValue)
+      let emoji = VisualSet.Emoji.allCases.map(\.rawValue)
 
       let internationalEnglish = try self.annotations(for: "en_001")
       let concepts = try Self.readConcepts(
@@ -80,7 +80,7 @@ struct Generator {
       var output: [String: Data] = [:]
 
       for language in languages {
-         // Emoji: CLDR, resolved through the parent languages.
+         // VisualSet.Emoji: CLDR, resolved through the parent languages.
          var annotations = try self.annotations(for: language.id)
          if language.parent == "en" {
             annotations = internationalEnglish.overridden(by: annotations)
@@ -168,7 +168,6 @@ struct Generator {
             print("\(language.id): CLDR covers \(covered) of \(emoji.count) emoji, the rest falls back to English")
          }
       }
-
 
    }
 

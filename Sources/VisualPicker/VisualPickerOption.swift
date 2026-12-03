@@ -1,13 +1,13 @@
 import Foundation
 import SwiftUI
 
-/// A protocol that defines a searchable option to be used in a ``SearchableGridPicker``.
+/// A protocol that defines a searchable option to be used in a ``/VisualPicker/VisualPicker``.
 /// Conforming types must provide a unique identifier, a view to represent the option,
 /// and a list of search terms that can be used to filter the option.
 ///
 /// - Example:
 ///   A custom emoji picker where each emoji is represented by a `Text` view and searchable by related terms.
-public protocol SearchableOption: Identifiable {
+public protocol VisualPickerOption: Identifiable {
    associatedtype ContentView: View
 
    /// The view representing the searchable option.
@@ -26,7 +26,7 @@ public protocol SearchableOption: Identifiable {
    func searchTerms(for locale: Locale) -> [String]
 }
 
-extension SearchableOption {
+extension VisualPickerOption {
    public func searchTerms(for _: Locale) -> [String] {
       self.searchTerms
    }
@@ -40,9 +40,9 @@ extension SearchableOption {
    ///
    /// Example:
    /// ```swift
-   /// SFSymbol.airplane.matches(searchText: "trav pla") // => true
-   /// SFSymbol.airplane.matches(searchText: "boat") // => false
-   /// SFSymbol.airplane.matches(searchText: "flugz", locale: Locale(identifier: "de")) // => true
+   /// VisualSet.SFSymbol.airplane.matches(searchText: "trav pla") // => true
+   /// VisualSet.SFSymbol.airplane.matches(searchText: "boat") // => false
+   /// VisualSet.SFSymbol.airplane.matches(searchText: "flugz", locale: Locale(identifier: "de")) // => true
    /// ```
    ///
    /// - Parameters:
@@ -54,14 +54,14 @@ extension SearchableOption {
    }
 }
 
-extension Sequence where Element: SearchableOption {
+extension Sequence where Element: VisualPickerOption {
    /// Returns the options that match the given search text, keeping their order.
    ///
-   /// See ``SearchableOption/matches(searchText:locale:)`` for the matching rules.
+   /// See ``VisualPickerOption/matches(searchText:locale:)`` for the matching rules.
    ///
    /// Example:
    /// ```swift
-   /// let results = SFSymbol.allCases.filtered(by: "weather")
+   /// let results = VisualSet.SFSymbol.allCases.filtered(by: "weather")
    /// ```
    public func filtered(by searchText: String, locale: Locale = .current) -> [Element] {
       let query = SearchQuery(searchText: searchText, locale: locale)
@@ -104,7 +104,7 @@ final class SearchQuery {
       self.words.isEmpty
    }
 
-   func matches(_ option: some SearchableOption) -> Bool {
+   func matches(_ option: some VisualPickerOption) -> Bool {
       guard !self.words.isEmpty else { return true }
 
       let terms: FoldedTerms

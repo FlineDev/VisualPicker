@@ -1,16 +1,12 @@
 # Building Your Own Searchable Picker
 
-Make any type searchable and show it in a ``SearchableGridPicker``.
-
-@Metadata {
-   @PageImage(purpose: icon, source: "Symbolingo")
-}
+Make any type searchable and show it in a ``/VisualPicker/VisualPicker``.
 
 ## Overview
 
-``SFSymbol`` and ``Emoji`` are just two types that conform to ``SearchableOption``. Your own types can conform too, for example your app's custom icons, colors, stickers or avatars.
+``VisualSet/SFSymbol`` and ``VisualSet/Emoji`` are just two types that conform to ``VisualPickerOption``. Your own types can conform too, for example your app's custom icons, colors, stickers or avatars.
 
-### Conform to SearchableOption
+### Conform to VisualPickerOption
 
 A searchable option needs three things:
 - an `id`, because the protocol inherits from `Identifiable`
@@ -18,7 +14,7 @@ A searchable option needs three things:
 - the `searchTerms` that the search matches against
 
 ```swift
-struct AppIcon: SearchableOption {
+struct AppIcon: VisualPickerOption {
    let id: String          // the name of the image in the asset catalog
    let searchTerms: [String]
 
@@ -48,7 +44,7 @@ struct IconSettings: View {
    var body: some View {
       NavigationStack {
          Form {
-            SearchableGridPicker(title: "App Icon", options: AppIcon.all, selection: self.$icon)
+            VisualPicker(title: "App Icon", options: AppIcon.all, selection: self.$icon)
          }
       }
    }
@@ -62,11 +58,11 @@ The search matches the start of each term, so short and common words work best:
 - Add the words people use for it in everyday language, also synonyms: "trash", "delete" and "bin".
 - Write each word as its own term: `["red", "heart"]` finds "red heart" and "heart", `["red heart"]` only finds searches that start with "red".
 
-To add search terms in other languages, implement ``SearchableOption/searchTerms(for:)``, see <doc:Localized-Search>.
+To add search terms in other languages, implement ``VisualPickerOption/searchTerms(for:)``, see <doc:Localized-Search>.
 
 ### Use the Search Without the Picker
 
-Every ``SearchableOption`` can be searched with `matches(searchText:locale:)`, and every list of them with `filtered(by:locale:)`. This lets you build your own interface, for example a `List` with a search field:
+Every ``VisualPickerOption`` can be searched with `matches(searchText:locale:)`, and every list of them with `filtered(by:locale:)`. This lets you build your own interface, for example a `List` with a search field:
 
 ```swift
 struct IconList: View {

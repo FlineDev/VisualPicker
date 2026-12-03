@@ -1,16 +1,15 @@
 import Foundation
 import Testing
-
-import Symbolingo
+import VisualPicker
 
 struct ArrowSearchTests {
    @Test(arguments: [
-      ("unten", SFSymbol.arrowDownCircle, SFSymbol.arrowDownSquare),
+      ("unten", VisualSet.SFSymbol.arrowDownCircle, VisualSet.SFSymbol.arrowDownSquare),
       ("links", .arrowLeftCircle, .arrowLeftSquare),
       ("rechts", .arrowRightCircle, .arrowRightSquare),
       ("oben", .arrowUpCircle, .arrowUpSquare),
    ])
-   func findsOnlyTheRequestedArrowShape(direction: String, circle: SFSymbol, square: SFSymbol) {
+   func findsOnlyTheRequestedArrowShape(direction: String, circle: VisualSet.SFSymbol, square: VisualSet.SFSymbol) {
       let german = Locale(identifier: "de")
       let circleQuery = "pfeil \(direction) kreis"
       let squareQuery = "pfeil \(direction) quadrat"
@@ -26,8 +25,8 @@ struct ArrowSearchTests {
    @Test
    func findsOnlyTheRequestedArrowShapeInJapanese() {
       let japanese = Locale(identifier: "ja")
-      let circle = SFSymbol.arrowRightCircle
-      let square = SFSymbol.arrowRightSquare
+      let circle = VisualSet.SFSymbol.arrowRightCircle
+      let square = VisualSet.SFSymbol.arrowRightSquare
 
       #expect(circle.matches(searchText: "右矢印 円", locale: japanese))
       #expect(square.matches(searchText: "右矢印 四角", locale: japanese))

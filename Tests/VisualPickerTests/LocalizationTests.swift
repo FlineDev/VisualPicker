@@ -1,7 +1,7 @@
 import SwiftUI
 import Testing
 
-@testable import Symbolingo
+@testable import VisualPicker
 
 @MainActor
 struct LocalizationTests {
@@ -21,7 +21,7 @@ struct LocalizationTests {
    static func languagesInSourceCatalog() throws -> Set<String> {
       let catalogURL = URL(fileURLWithPath: #filePath)
          .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
-         .appending(path: "Sources/Symbolingo/Localizable.xcstrings")
+         .appending(path: "Sources/VisualPicker/Localizable.xcstrings")
       let catalog = try JSONSerialization.jsonObject(with: Data(contentsOf: catalogURL)) as? [String: Any]
       let strings = try #require(catalog?["strings"] as? [String: [String: Any]])
       return Set(strings.values.flatMap { ($0["localizations"] as? [String: Any])?.keys.map { $0 } ?? [] })
@@ -60,6 +60,6 @@ struct LocalizationTests {
 
    @Test(arguments: catalogLanguages)
    func noSelectionTextIsLocalized(language: String) throws {
-      try self.expectLocalized(SearchableGridPicker<SFSymbol>.noSelectionText, key: "None", language: language)
+      try self.expectLocalized(VisualPicker<VisualSet.SFSymbol>.noSelectionText, key: "None", language: language)
    }
 }
