@@ -14,7 +14,7 @@ Many apps let users give a category, a list or a habit its own icon. Building th
 - An emoji keyboard is not available on every platform, and not inside a form
 - Users search in their own language, not in English
 
-Symbolingo gives you a ready-made picker for SwiftUI, two curated sets of options with search terms, and a search that ignores case, accents and character width. Built-in options have search terms for all 57 iOS language variants. It has no dependencies and supports iOS 18, macOS 15, tvOS 18, visionOS 2 and watchOS 11 or later.
+Symbolingo gives you a ready-made picker for SwiftUI, two curated sets of options with search terms, and a search that ignores case, accents and character width. Built-in options have search terms for all 55 iOS system languages. It has no dependencies and supports iOS 18, macOS 15, tvOS 18, visionOS 2 and watchOS 11 or later.
 
 ## Getting Started
 

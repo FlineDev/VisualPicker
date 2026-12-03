@@ -36,7 +36,7 @@ struct Language {
    let parent: String?
 }
 
-/// The 57 iOS UI languages, expressed as CLDR locales.
+/// Apple's 55 iOS system languages, expressed as CLDR locales.
 let languages: [Language] =
    [
       "ar", "bg", "bn", "ca", "cs", "da", "de", "el", "en", "es", "fi", "fr", "gu", "he", "hi", "hr", "hu", "id", "it", "ja",
@@ -45,10 +45,8 @@ let languages: [Language] =
    ].map { Language(id: $0, parent: nil) }
    + [
       Language(id: "en_AU", parent: "en"),
-      Language(id: "en_CA", parent: "en"),
       Language(id: "en_GB", parent: "en"),
       Language(id: "en_IN", parent: "en"),
-      Language(id: "en_PH", parent: "en"),
       Language(id: "es_419", parent: "es"),
       Language(id: "es_US", parent: "es_419"),
       Language(id: "fr_CA", parent: "fr"),
@@ -184,7 +182,7 @@ struct Generator {
          try annotations.read(url)
          foundFile = true
       }
-      guard foundFile || localeID == "en_PH" else {
+      guard foundFile else {
          throw DataError(lines: ["CLDR annotations are missing for \(localeID)"])
       }
       return annotations

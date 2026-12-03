@@ -113,7 +113,6 @@ struct LocalizedSearchTests {
       let available = SearchKeywords.availableFiles
       #expect(
          SearchKeywords.chain(for: Locale(identifier: "es-US"), available: available) == ["es", "es_419", "es_US"])
-      #expect(SearchKeywords.chain(for: Locale(identifier: "en-PH"), available: available) == ["en", "en_PH"])
       #expect(SearchKeywords.chain(for: Locale(identifier: "nb-NO"), available: available) == ["no"])
       #expect(
          SearchKeywords.chain(for: Locale(identifier: "zh-HK"), available: available) == ["zh_Hant", "zh_Hant_HK"])
@@ -121,10 +120,18 @@ struct LocalizedSearchTests {
       #expect(SearchKeywords.chain(for: Locale(identifier: "zh-CN"), available: available) == ["zh"])
    }
 
+   @Test(arguments: ["en-CA", "en-PH"])
+   func englishRegionsWithoutDedicatedFilesUseEnglish(_ identifier: String) {
+      let locale = Locale(identifier: identifier)
+      #expect(SearchKeywords.chain(for: locale, available: SearchKeywords.availableFiles) == ["en"])
+      #expect(SFSymbol.lightbulb.matches(searchText: "light", locale: locale))
+      #expect(Emoji.catFace.matches(searchText: "cat", locale: locale))
+   }
+
    @Test
-   func containsEveryPlannedKeywordFile() {
+   func containsExactlyTheIOSSystemLanguageKeywordFiles() {
       let expected: Set = [
-         "ar", "bg", "bn", "ca", "cs", "da", "de", "el", "en", "en_AU", "en_CA", "en_GB", "en_IN", "en_PH",
+         "ar", "bg", "bn", "ca", "cs", "da", "de", "el", "en", "en_AU", "en_GB", "en_IN",
          "es", "es_419", "es_US", "fi", "fr", "fr_CA", "gu", "he", "hi", "hr", "hu", "id", "it", "ja", "kk", "kn",
          "ko", "lt", "ml", "mr", "ms", "nl", "no", "or", "pa", "pl", "pt", "pt_PT", "ro", "ru", "sk", "sl", "sv",
          "ta", "te", "th", "tr", "uk", "ur", "vi", "zh", "zh_Hant", "zh_Hant_HK",
