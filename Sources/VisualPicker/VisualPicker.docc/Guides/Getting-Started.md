@@ -34,7 +34,9 @@ struct CategoryForm: View {
 }
 ```
 
-The picker opens the grid with a navigation link, so it must be inside a `NavigationStack`. While nothing is selected, the row shows "None", translated into the languages your app supports. When the user taps an option, the picker sets the selection and closes the grid.
+Place the picker inside a `NavigationStack`. Tapping the row pushes the searchable grid onto the stack. When the user taps an option, the picker sets the selection and closes the grid.
+
+While nothing is selected, the row shows "None" using the package's bundled interface strings. The package supplies localized search terms in 55 separate keyword files.
 
 ### Store the Selection
 

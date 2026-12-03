@@ -2,11 +2,11 @@ import SwiftUI
 
 /// A form row that lets users pick one option from a searchable grid.
 ///
-/// The row shows the title and the current selection, or "None" while nothing is selected. Tapping it opens a grid of all
-/// options with a search field. Tapping an option selects it and closes the grid. The search follows the rules of
-/// ``VisualPickerOption/matches(searchText:locale:)`` in the locale of the SwiftUI environment.
+/// The row shows the title and the current selection, or the package's "None" label while nothing is selected.
+/// Tapping the row pushes a grid of all options with a search field. Tapping an option selects it and closes the grid.
+/// The search uses the SwiftUI environment locale and follows ``VisualPickerOption/matches(searchText:locale:)``.
 ///
-/// The picker opens the grid with a navigation link, so place it inside a `NavigationStack`.
+/// Place the picker inside a `NavigationStack`.
 ///
 /// Example:
 /// ```swift
