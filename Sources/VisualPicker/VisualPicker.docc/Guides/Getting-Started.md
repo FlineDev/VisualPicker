@@ -8,7 +8,7 @@ VisualPicker works on iOS 18, macOS 15, tvOS 18, visionOS 2 and watchOS 11 or la
 
 ### Add the Package
 
-Add the package with Swift Package Manager, use the repository and revision supplied for your build, and add its `VisualPicker` product to your target. In Xcode you can do this from *File > Add Package Dependencies…*.
+In Xcode, choose *File > Add Package Dependencies…* and enter `git@github.com:FlineDev/VisualPicker.git`. To test a private candidate, select its revision. In a SwiftPM manifest, add the product with `.product(name: "VisualPicker", package: "visualpicker")`.
 
 ### Add a Picker to a Form
 

@@ -6,7 +6,7 @@ Let people choose one visual item by searching the words they use to describe it
 
 ## Getting Started
 
-Add the `VisualPicker` product to your target. Place the picker inside a `NavigationStack`:
+Add [VisualPicker](https://github.com/FlineDev/VisualPicker) as a Swift package. To test a private candidate, use `git@github.com:FlineDev/VisualPicker.git` and pin the revision you want to test. Add the `VisualPicker` product from the `visualpicker` package to your target. Place the picker inside a `NavigationStack`:
 
 ```swift
 import SwiftUI
