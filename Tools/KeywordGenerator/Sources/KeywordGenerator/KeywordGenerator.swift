@@ -111,17 +111,16 @@ struct Generator {
          for name in symbolNames {
             let keys = concepts[name, default: []]
             let listed = labelsByName[name, default: []]
-            let removed = Set(listed.filter { $0.hasPrefix("-") }.map { $0.dropFirst().lowercased() })
-            let labels = listed.filter { !$0.hasPrefix("-") }
             let conceptTerms = keys.map { $0 == "-" ? [] : annotations.terms(for: $0) }
-            guard !labels.isEmpty || conceptTerms.first?.isEmpty == false else {
+            let resolved = Self.symbolTerms(listed: listed, conceptTerms: conceptTerms)
+            guard resolved.hasDirectMatch else {
                problems.append("\(language.id): \(name) has no direct localized keyword")
                continue
             }
-            var seen: Set<String> = []
-            symbolEntries[name] = (labels + conceptTerms.joined()).filter {
-               !removed.contains($0.lowercased()) && seen.insert($0.lowercased()).inserted
+            for removal in resolved.unmatchedRemovals {
+               problems.append("\(language.id): \(name) removes -\(removal), which matches no CLDR term")
             }
+            symbolEntries[name] = resolved.terms
          }
          resolvedSymbols[language.id] = symbolEntries
 
@@ -173,6 +172,35 @@ struct Generator {
          }
       }
 
+   }
+
+   /// The search terms of one symbol in one language.
+   struct SymbolTerms: Equatable {
+      /// The listed labels, then the CLDR terms, without duplicates and without removed terms.
+      var terms: [String]
+      /// Whether a listed label or the first concept gives the symbol a direct match.
+      var hasDirectMatch: Bool
+      /// The `-` terms that match none of the CLDR terms, such as a typo or a term CLDR renamed.
+      var unmatchedRemovals: [String]
+   }
+
+   /// Combines the listed words of a symbol with the CLDR terms of its concepts. A listed word with a leading `-`
+   /// removes that term from the CLDR terms; letter case does not matter.
+   static func symbolTerms(listed: [String], conceptTerms: [[String]]) -> SymbolTerms {
+      let removals = listed.filter { $0.hasPrefix("-") }.map { String($0.dropFirst()) }
+      let removed = Set(removals.map { $0.lowercased() })
+      let labels = listed.filter { !$0.hasPrefix("-") }
+      let cldrTerms = Set(conceptTerms.joined().map { $0.lowercased() })
+
+      var seen: Set<String> = []
+      let terms = (labels + conceptTerms.joined()).filter {
+         !removed.contains($0.lowercased()) && seen.insert($0.lowercased()).inserted
+      }
+      return SymbolTerms(
+         terms: terms,
+         hasDirectMatch: !labels.isEmpty || conceptTerms.first?.isEmpty == false,
+         unmatchedRemovals: removals.filter { !cldrTerms.contains($0.lowercased()) }
+      )
    }
 
    /// The annotations of a CLDR locale (without its parents), from `annotations` and `annotationsDerived`.

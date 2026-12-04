@@ -39,3 +39,6 @@ jobs:
       - name: Run tests
         if: hashFiles('Tests/**') != ''
         run: swift test --build-system swiftbuild
+
+      - name: Test keyword generator
+        run: swift test --package-path Tools/KeywordGenerator

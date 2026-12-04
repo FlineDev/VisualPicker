@@ -9,6 +9,7 @@ let package = Package(
       .executableTarget(
          name: "KeywordGenerator",
          dependencies: [.product(name: "VisualPicker", package: "VisualPicker")]
-      )
+      ),
+      .testTarget(name: "KeywordGeneratorTests", dependencies: ["KeywordGenerator"]),
    ]
 )
