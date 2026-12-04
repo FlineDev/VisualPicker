@@ -111,8 +111,7 @@ struct PickerGrid<Option: VisualPickerOption>: View {
    let selection: Option?
    let pick: (Option) -> Void
 
-   /// The scroll position, which starts at the selection. Setting it before the first layout lets the lazy grid lay
-   /// out the rows around the selection directly, while a `scrollTo` in `onAppear` runs too early and is ignored.
+   /// The scroll position, which starts at the selection, so the first frame already shows the rows around it.
    @State private var position: ScrollPosition
 
    /// The point size of `.title3` at the current Dynamic Type size, the font of catalog options in the grid.
@@ -129,16 +128,31 @@ struct PickerGrid<Option: VisualPickerOption>: View {
       ScrollView {
          LazyVGrid(columns: [GridItem(.adaptive(minimum: PickerGridLayout.minimumColumnWidth(glyphSize: self.glyphSize)))]) {
             ForEach(self.options) { option in
-               PickerGridCell(option: option, isSelected: VisualPicker<Option>.isSelected(option, selection: self.selection)) {
+               PickerGridCell(
+                  option: option,
+                  isSelected: VisualPicker<Option>.isSelected(option, selection: self.selection),
+                  height: Option.self is any CatalogOption.Type ? PickerGridLayout.cellHeight(glyphSize: self.glyphSize) : nil,
+               ) {
                   self.pick(option)
                }
                .id(PickerScrollID(option.id))
             }
          }
          .scrollTargetLayout()
+         // Padding instead of content margins: horizontal content margins let the position's anchor shift the grid
+         // sideways when it centres a cell in the first or last column.
+         .padding(.horizontal, Platform.value(default: 10, vision: 25))
       }
       .scrollPosition(self.$position, anchor: .center)
-      .contentMargins(.horizontal, Platform.value(default: 10, vision: 25), for: .scrollContent)
+      .task {
+         // The lazy grid estimates the height of the rows it has not laid out yet, and the push animation lays the
+         // grid out once more. Scrolling to the selection again after that corrects any remaining offset, unless the
+         // user has already scrolled.
+         guard let target = Self.initialScrollTarget(in: self.options, selection: self.selection) else { return }
+         try? await Task.sleep(for: .milliseconds(400))
+         guard !self.position.isPositionedByUser else { return }
+         self.position.scrollTo(id: PickerScrollID(target), anchor: .center)
+      }
    }
 
    /// The option the grid scrolls to when it appears: the selection, if the grid shows it.
@@ -178,6 +192,16 @@ enum PickerGridLayout {
    /// The smallest space between an option and the left or right edge of its cell. Each cell fills its column, so
    /// the space between two options is twice this plus the column spacing.
    static let glyphInset: CGFloat = 2
+
+   /// The height of a catalog option relative to the point size of its font. Every catalog cell gets the same
+   /// height, so the lazy grid knows the height of rows it has not laid out yet and opens exactly at the selection.
+   /// The few taller symbols, such as `hands.clap`, reach a little into the padding above and below.
+   static let glyphHeightRatio: CGFloat = 1.25
+
+   /// The height of a cell with a catalog option at the given glyph size.
+   static func cellHeight(glyphSize: CGFloat) -> CGFloat {
+      (glyphSize * self.glyphHeightRatio + 2 * self.cellPadding).rounded(.up)
+   }
 
    /// The narrowest column at the default text size. It keeps the familiar number of columns there.
    static let baseColumnWidth: CGFloat = Platform.value(default: 44, mac: 38, vision: 60)
@@ -240,6 +264,8 @@ struct PickerRow<Option: VisualPickerOption>: View {
 struct PickerGridCell<Option: VisualPickerOption>: View {
    let option: Option
    let isSelected: Bool
+   /// The fixed height of the cell, or `nil` to size it to the option and its padding.
+   var height: CGFloat?
    let pick: () -> Void
 
    var body: some View {
@@ -251,9 +277,10 @@ struct PickerGridCell<Option: VisualPickerOption>: View {
                      font = .title3
                   }
                }
-               .padding(.vertical, PickerGridLayout.cellPadding)
+               .padding(.vertical, self.height == nil ? PickerGridLayout.cellPadding : 0)
                .padding(.horizontal, PickerGridLayout.glyphInset)
                .frame(maxWidth: .infinity)
+               .frame(height: self.height)
                #if os(visionOS)
                   .contentShape(.hoverEffect, .rect(cornerRadius: 12))
                   .hoverEffect()
@@ -268,7 +295,9 @@ struct PickerGridCell<Option: VisualPickerOption>: View {
          }
       }
       .buttonStyle(.plain)
+      // Apple gives some symbols, such as `checkmark`, the selected trait. Only the current selection keeps it.
       .accessibilityAddTraits(self.isSelected ? .isSelected : [])
+      .accessibilityRemoveTraits(self.isSelected ? [] : .isSelected)
    }
 }
 
