@@ -258,9 +258,10 @@ extension VisualSet.SFSymbol: VisualPickerOption {
    /// The SF Symbol itself, which identifies it in a grid.
    public var id: Self { self }
 
-   /// A SwiftUI view that displays the SF Symbol in a large font size.
+   /// A SwiftUI view that displays the SF Symbol in the font of the environment, or in `.title3` when the environment sets
+   /// no font. Apply `.font(_:)` to show it larger or smaller, for example in a detail view.
    ///
-   /// - Note: No need to use this directly. It will be used inside a ``/VisualPicker/VisualPicker``.
+   /// - Note: A ``/VisualPicker/VisualPicker`` shows this view in its row and grid.
    ///
    /// Example:
    /// ```
@@ -271,7 +272,7 @@ extension VisualSet.SFSymbol: VisualPickerOption {
    /// ```
    public var view: some View {
       Image(systemName: self.rawValue)
-         .font(.title3)
+         .modifier(CatalogFont())
    }
 
    /// Search terms related to each SF Symbol. This can be used to filter or find symbols based on keywords.

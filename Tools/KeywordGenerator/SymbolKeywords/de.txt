@@ -5,3 +5,6 @@ bell.slash: stumm, stummschalten, Ruhemodus, ohne Ton
 lock.open: entsperrt, aufschließen, Entriegelung
 paperplane: Nachricht verschicken
 wifi: WLAN, Funknetz, drahtloses Netzwerk, Funkverbindung, WLAN-Hotspot
+# „Buchstaben“ (letters) from the 💤 terms made a search for „Buch“ (book) find these glyphs.
+sleep: -Buchstaben
+zzz: -Buchstaben

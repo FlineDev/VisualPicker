@@ -3,7 +3,8 @@ import SwiftUI
 /// A form row that lets users pick one option from a searchable grid.
 ///
 /// The row shows the title and the current selection, or the package's "None" label while nothing is selected.
-/// Tapping the row pushes a grid of all options with a search field. Tapping an option selects it and closes the grid.
+/// Tapping the row pushes a grid of all options with a search field, which starts empty each time. The grid marks the
+/// selected option. Tapping an option selects it and closes the grid.
 /// The search uses the SwiftUI environment locale and follows ``VisualPickerOption/matches(searchText:locale:)``.
 ///
 /// Place the picker inside a `NavigationStack`.
@@ -28,15 +29,14 @@ public struct VisualPicker<Option: VisualPickerOption>: View {
 
    @Binding var selection: Option?
 
-   @State var showPicker: Bool = false
-   @State var searchText: String = ""
+   @State var presentation = PickerPresentation()
 
    @Environment(\.locale) private var locale
 
    /// Filters the available options based on the entered search text.
    /// If the search text is empty, all options are displayed.
    var filteredOptions: [Option] {
-      self.options.filtered(by: self.searchText, locale: self.locale)
+      self.options.filtered(by: self.presentation.searchText, locale: self.locale)
    }
 
    /// The text shown in place of the selected option while nothing is selected.
@@ -69,7 +69,7 @@ public struct VisualPicker<Option: VisualPickerOption>: View {
    /// The row with the title and the selection, which opens the searchable grid when tapped.
    public var body: some View {
       Button {
-         self.showPicker = true
+         self.presentation.open()
       } label: {
          ZStack {
             HStack {
@@ -96,20 +96,22 @@ public struct VisualPicker<Option: VisualPickerOption>: View {
          }
       }
       .buttonStyle(.plain)
-      .navigationDestination(isPresented: self.$showPicker) {
+      .navigationDestination(isPresented: self.$presentation.isPresented) {
          let filteredOptions = self.filteredOptions
 
          Group {
             if filteredOptions.isEmpty {
-               ContentUnavailableView.search(text: self.searchText)
+               ContentUnavailableView.search(text: self.presentation.searchText)
                   .frame(maxHeight: .infinity, alignment: .center)
             } else {
                ScrollView {
                   LazyVGrid(columns: [GridItem(.adaptive(minimum: Platform.value(default: 44, mac: 38, vision: 60)))]) {
                      ForEach(filteredOptions) { option in
+                        let isSelected = Self.isSelected(option, selection: self.selection)
+
                         Button {
                            self.selection = option
-                           self.showPicker = false
+                           self.presentation.close()
                         } label: {
                            ZStack {
                               option.view
@@ -121,8 +123,14 @@ public struct VisualPicker<Option: VisualPickerOption>: View {
 
                               Color.gray.opacity(0.001)
                            }
+                           .background {
+                              if isSelected {
+                                 SelectionMarker()
+                              }
+                           }
                         }
                         .buttonStyle(.plain)
+                        .accessibilityAddTraits(isSelected ? .isSelected : [])
                      }
                   }
                }
@@ -131,11 +139,44 @@ public struct VisualPicker<Option: VisualPickerOption>: View {
          }
          .navigationTitle(self.title)
          #if os(macOS) || os(tvOS)
-            .searchable(text: self.$searchText)
+            .searchable(text: self.$presentation.searchText)
          #else
-            .searchable(text: self.$searchText, placement: .navigationBarDrawer)
+            .searchable(text: self.$presentation.searchText, placement: .navigationBarDrawer)
          #endif
       }
+   }
+}
+
+extension VisualPicker {
+   /// Whether the option is the current selection, which the grid marks.
+   static func isSelected(_ option: Option, selection: Option?) -> Bool {
+      selection.map { $0.id == option.id } ?? false
+   }
+}
+
+/// Whether the grid is shown and what the user searches for in it.
+struct PickerPresentation {
+   var isPresented = false
+   var searchText = ""
+
+   /// Shows the grid with an empty search, so it starts with all options.
+   mutating func open() {
+      self.searchText = ""
+      self.isPresented = true
+   }
+
+   /// Closes the grid after the user picked an option.
+   mutating func close() {
+      self.isPresented = false
+   }
+}
+
+/// The accent-tinted rounded background behind the selected option in the grid.
+private struct SelectionMarker: View {
+   var body: some View {
+      RoundedRectangle(cornerRadius: Platform.value(default: 12, mac: 8), style: .continuous)
+         .fill(Color.accentColor.opacity(0.18))
+         .strokeBorder(Color.accentColor, lineWidth: 2)
    }
 }
 

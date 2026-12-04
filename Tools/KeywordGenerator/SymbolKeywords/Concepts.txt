@@ -39,7 +39,7 @@ bell.slash: 🔕
 bin.xmark: - @🗑️
 birthday.cake: 🎂 @🎁 @🎉
 book: 📖 @📚
-book.circle: 📕 @📖
+book.circle: 📖 @📚
 bookmark: 🔖
 brain: 🧠
 briefcase: 💼 @🗂️

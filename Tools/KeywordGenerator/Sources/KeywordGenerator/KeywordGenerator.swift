@@ -110,14 +110,18 @@ struct Generator {
 
          for name in symbolNames {
             let keys = concepts[name, default: []]
-            let labels = labelsByName[name, default: []]
+            let listed = labelsByName[name, default: []]
+            let removed = Set(listed.filter { $0.hasPrefix("-") }.map { $0.dropFirst().lowercased() })
+            let labels = listed.filter { !$0.hasPrefix("-") }
             let conceptTerms = keys.map { $0 == "-" ? [] : annotations.terms(for: $0) }
             guard !labels.isEmpty || conceptTerms.first?.isEmpty == false else {
                problems.append("\(language.id): \(name) has no direct localized keyword")
                continue
             }
             var seen: Set<String> = []
-            symbolEntries[name] = (labels + conceptTerms.joined()).filter { seen.insert($0.lowercased()).inserted }
+            symbolEntries[name] = (labels + conceptTerms.joined()).filter {
+               !removed.contains($0.lowercased()) && seen.insert($0.lowercased()).inserted
+            }
          }
          resolvedSymbols[language.id] = symbolEntries
 
@@ -242,7 +246,8 @@ struct Generator {
    }
 
    /// Reads a word list: one `symbol.name: word, word, …` line per symbol; empty lines and lines starting with `#` are
-   /// skipped. A missing file means no words.
+   /// skipped. A missing file means no words. In a language file, a word with a leading `-` removes that word from the
+   /// symbol's CLDR terms.
    static func readSymbolKeywords(at url: URL, problems: inout [String], knownNames: Set<String>) throws -> [String: [String]] {
       guard FileManager.default.fileExists(atPath: url.path(percentEncoded: false)) else { return [:] }
 
