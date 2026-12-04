@@ -6,7 +6,23 @@
 
 Let people choose one visual item by searching the words they use to describe it. VisualPicker supplies a searchable SwiftUI grid for collections such as app icons, avatars, and media thumbnails. Use the bundled SF Symbols and emoji or provide your own tiles and keywords.
 
-<!-- MEDIA -->
+<p>
+  <img src="https://raw.githubusercontent.com/FlineDev/VisualPicker/main/Images/SFSymbolPicker.gif" width="49%" alt="Picking an SF Symbol: the German search kreisdiag finds the pie chart, an unknown word shows no results, and the chosen symbol appears in the form" />
+  <img src="https://raw.githubusercontent.com/FlineDev/VisualPicker/main/Images/EmojiPicker.gif" width="49%" alt="Picking an emoji: the German search weltraum finds the rocket, an unknown word shows no results, and the chosen emoji appears in the form" />
+</p>
+
+## Screenshots
+
+The grid follows the system appearance. The search matches the words people use in their language, here German `pfeil` (arrow):
+
+<p>
+  <img src="https://raw.githubusercontent.com/FlineDev/VisualPicker/main/Images/GridLight.webp" width="32%" alt="The SF Symbols grid in light mode" />
+  <img src="https://raw.githubusercontent.com/FlineDev/VisualPicker/main/Images/GridDark.webp" width="32%" alt="The SF Symbols grid in dark mode" />
+</p>
+<p>
+  <img src="https://raw.githubusercontent.com/FlineDev/VisualPicker/main/Images/SearchLight.webp" width="32%" alt="The German search pfeil shows only arrow symbols, light mode" />
+  <img src="https://raw.githubusercontent.com/FlineDev/VisualPicker/main/Images/SearchDark.webp" width="32%" alt="The German search pfeil shows only arrow symbols, dark mode" />
+</p>
 
 ## Getting Started
 
