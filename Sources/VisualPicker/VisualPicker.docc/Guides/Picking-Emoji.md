@@ -38,7 +38,7 @@ VisualSet.Emoji.grinningFace.searchTerms  // ["grinning", "face", "face", "smile
 
 ### Showing an Emoji
 
-``VisualSet/Emoji/view`` shows the emoji as text in the font of the environment, or in `title3` when the environment sets no font. Apply `.font(_:)` to change its size. A ``VisualPicker`` row follows the app font too; its grid always shows catalog options in `title3`, so an app font never resizes or clips them. You can also use the raw value in a `Text`:
+``VisualSet/Emoji/view`` shows the emoji as text in the font of the environment, or in `title3` when the environment sets no font. Apply `.font(_:)` to change its size. A ``VisualPicker`` row follows the app font too; its grid always shows catalog options in `title3`, so an app font never resizes or clips them. With larger Dynamic Type sizes the glyphs and the grid columns grow together, so fewer columns fit. You can also use the raw value in a `Text`:
 
 ```swift
 Text(emoji.rawValue)

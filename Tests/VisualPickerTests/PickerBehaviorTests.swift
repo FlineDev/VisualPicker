@@ -28,12 +28,56 @@ struct PickerBehaviorTests {
 
    @Test
    func gridScrollsToTheSelectionWhenItShowsIt() {
-      typealias Picker = VisualPicker<VisualSet.SFSymbol>
+      typealias Grid = PickerGrid<VisualSet.SFSymbol>
       let options: [VisualSet.SFSymbol] = [.airplane, .book, .alarm]
 
-      #expect(Picker.initialScrollTarget(in: options, selection: .alarm) == VisualSet.SFSymbol.alarm.id)
-      #expect(Picker.initialScrollTarget(in: options, selection: nil) == nil)
-      #expect(Picker.initialScrollTarget(in: [.airplane], selection: .alarm) == nil)
+      #expect(Grid.initialScrollTarget(in: options, selection: .alarm) == VisualSet.SFSymbol.alarm.id)
+      #expect(Grid.initialScrollTarget(in: options, selection: nil) == nil)
+      #expect(Grid.initialScrollTarget(in: [.airplane], selection: .alarm) == nil)
+   }
+
+   /// The grid's scroll position starts at the selection, so the lazy grid lays out the selection's rows first.
+   @Test
+   func gridOpensPositionedAtTheSelection() throws {
+      typealias Grid = PickerGrid<VisualSet.SFSymbol>
+      let options = VisualSet.SFSymbol.allCases
+      let last = try #require(options.last)
+
+      #expect(Grid.initialPosition(in: options, selection: last).viewID(type: PickerScrollID.self) == PickerScrollID(last.id))
+      #expect(Grid.initialPosition(in: options, selection: nil).viewID == nil)
+      #expect(Grid.initialPosition(in: [.airplane], selection: last).viewID == nil)
+   }
+
+   /// Larger text gives wider columns, so fewer of them fit on the screen.
+   @Test
+   func gridColumnsGrowWithTheTextSize() {
+      let standard = PickerGridLayout.minimumColumnWidth(glyphSize: PickerGridLayout.title3PointSize)
+      let largest = PickerGridLayout.minimumColumnWidth(glyphSize: PickerGridLayout.title3PointSize * 2.75)
+
+      #expect(standard >= PickerGridLayout.baseColumnWidth)
+      #expect(largest > standard * 2)
+   }
+
+   /// Every catalog option fits the grid column from the default text size up to the largest
+   /// accessibility size, so no option overlaps its neighbour or is clipped.
+   @MainActor
+   @Test(arguments: [1.0, 1.2, 1.55, 2.15, 2.75])
+   func everyCatalogOptionFitsItsColumn(textSizeFactor: CGFloat) throws {
+      let glyphSize = PickerGridLayout.title3PointSize * textSizeFactor
+      let availableWidth = PickerGridLayout.minimumColumnWidth(glyphSize: glyphSize) - 2 * PickerGridLayout.glyphInset
+
+      var tooWide: [String] = []
+      for symbol in VisualSet.SFSymbol.allCases {
+         let cell = symbol.view.font(.system(size: glyphSize))
+         let width = try #require(renderedSize(of: cell)).width
+         if width > availableWidth { tooWide.append("\(symbol.rawValue) \(width)") }
+      }
+      for emoji in VisualSet.Emoji.allCases {
+         let cell = emoji.view.font(.system(size: glyphSize))
+         let width = try #require(renderedSize(of: cell)).width
+         if width > availableWidth { tooWide.append("\(emoji.rawValue) \(width)") }
+      }
+      #expect(tooWide.isEmpty, "Wider than the \(availableWidth) pt the column leaves: \(tooWide.prefix(10))")
    }
 
    /// An app font around the picker never resizes catalog options in the grid, so they fit the fixed columns.

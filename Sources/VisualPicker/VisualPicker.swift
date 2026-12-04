@@ -79,24 +79,9 @@ public struct VisualPicker<Option: VisualPickerOption>: View {
                ContentUnavailableView.search(text: self.presentation.searchText)
                   .frame(maxHeight: .infinity, alignment: .center)
             } else {
-               ScrollViewReader { proxy in
-                  ScrollView {
-                     LazyVGrid(columns: [GridItem(.adaptive(minimum: Platform.value(default: 44, mac: 38, vision: 60)))]) {
-                        ForEach(filteredOptions) { option in
-                           PickerGridCell(option: option, isSelected: Self.isSelected(option, selection: self.selection)) {
-                              self.selection = option
-                              self.presentation.close()
-                           }
-                           .id(option.id)
-                        }
-                     }
-                  }
-                  .contentMargins(.horizontal, Platform.value(default: 10, vision: 25), for: .scrollContent)
-                  .onAppear {
-                     if let target = Self.initialScrollTarget(in: filteredOptions, selection: self.selection) {
-                        proxy.scrollTo(target, anchor: .center)
-                     }
-                  }
+               PickerGrid(options: filteredOptions, selection: self.selection) { option in
+                  self.selection = option
+                  self.presentation.close()
                }
             }
          }
@@ -117,11 +102,94 @@ extension VisualPicker {
    nonisolated static func isSelected(_ option: Option, selection: Option?) -> Bool {
       selection.map { $0.id == option.id } ?? false
    }
+}
+
+/// The scrolling grid of options. It opens scrolled so the selection is in the middle, and its columns grow with
+/// Dynamic Type so options never overlap or clip.
+struct PickerGrid<Option: VisualPickerOption>: View {
+   let options: [Option]
+   let selection: Option?
+   let pick: (Option) -> Void
+
+   /// The scroll position, which starts at the selection. Setting it before the first layout lets the lazy grid lay
+   /// out the rows around the selection directly, while a `scrollTo` in `onAppear` runs too early and is ignored.
+   @State private var position: ScrollPosition
+
+   /// The point size of `.title3` at the current Dynamic Type size, the font of catalog options in the grid.
+   @ScaledMetric(relativeTo: .title3) private var glyphSize = PickerGridLayout.title3PointSize
+
+   init(options: [Option], selection: Option?, pick: @escaping (Option) -> Void) {
+      self.options = options
+      self.selection = selection
+      self.pick = pick
+      self._position = State(initialValue: Self.initialPosition(in: options, selection: selection))
+   }
+
+   var body: some View {
+      ScrollView {
+         LazyVGrid(columns: [GridItem(.adaptive(minimum: PickerGridLayout.minimumColumnWidth(glyphSize: self.glyphSize)))]) {
+            ForEach(self.options) { option in
+               PickerGridCell(option: option, isSelected: VisualPicker<Option>.isSelected(option, selection: self.selection)) {
+                  self.pick(option)
+               }
+               .id(PickerScrollID(option.id))
+            }
+         }
+         .scrollTargetLayout()
+      }
+      .scrollPosition(self.$position, anchor: .center)
+      .contentMargins(.horizontal, Platform.value(default: 10, vision: 25), for: .scrollContent)
+   }
 
    /// The option the grid scrolls to when it appears: the selection, if the grid shows it.
    nonisolated static func initialScrollTarget(in options: [Option], selection: Option?) -> Option.ID? {
       guard let selection, options.contains(where: { $0.id == selection.id }) else { return nil }
       return selection.id
+   }
+
+   /// The scroll position the grid opens at: the selection in the middle, or the top without one.
+   nonisolated static func initialPosition(in options: [Option], selection: Option?) -> ScrollPosition {
+      guard let target = self.initialScrollTarget(in: options, selection: selection) else {
+         return ScrollPosition(idType: PickerScrollID.self, edge: .top)
+      }
+      return ScrollPosition(id: PickerScrollID(target), anchor: .center)
+   }
+}
+
+/// The ID of a grid cell for scrolling. `ScrollPosition` needs a `Sendable` ID, which option IDs need not be.
+///
+/// The grid creates and compares these IDs only on the main actor, so sharing them across actors never happens.
+struct PickerScrollID: Hashable, @unchecked Sendable {
+   let value: AnyHashable
+
+   init(_ value: some Hashable) {
+      self.value = AnyHashable(value)
+   }
+}
+
+/// The sizes of the grid, derived from the size of the glyphs it shows.
+enum PickerGridLayout {
+   /// The point size of `.title3` at the default Dynamic Type size, the base that `@ScaledMetric` scales.
+   static let title3PointSize: CGFloat = Platform.value(default: 20, mac: 15, vision: 24)
+
+   /// The space above and below an option in its cell.
+   static let cellPadding: CGFloat = Platform.value(default: 12, mac: 8)
+
+   /// The smallest space between an option and the left or right edge of its cell. Each cell fills its column, so
+   /// the space between two options is twice this plus the column spacing.
+   static let glyphInset: CGFloat = 2
+
+   /// The narrowest column at the default text size. It keeps the familiar number of columns there.
+   static let baseColumnWidth: CGFloat = Platform.value(default: 44, mac: 38, vision: 60)
+
+   /// The width of the widest catalog option relative to the point size of its font. Most symbols and all emoji are
+   /// at most about 1.2 times as wide as their point size; the widest symbol, `person.3`, is about 2.1 times as wide.
+   static let widestGlyphRatio: CGFloat = 2.15
+
+   /// The narrowest column that fits every catalog option at the given glyph size. Larger text gives wider columns
+   /// and so fewer of them.
+   static func minimumColumnWidth(glyphSize: CGFloat) -> CGFloat {
+      max(self.baseColumnWidth, (glyphSize * self.widestGlyphRatio + 2 * self.glyphInset).rounded(.up))
    }
 }
 
@@ -165,6 +233,8 @@ struct PickerRow<Option: VisualPickerOption>: View {
 
 /// One option in the grid: the option view, the selection marker and the tap that picks the option.
 ///
+/// The cell fills the width of its column, so the selection marker never reaches into a neighbouring cell.
+///
 /// Catalog options (SF Symbols and emoji) always use `.title3` here, so an app font never resizes or clips them in the
 /// fixed grid columns. Custom options keep the font of the environment.
 struct PickerGridCell<Option: VisualPickerOption>: View {
@@ -181,7 +251,9 @@ struct PickerGridCell<Option: VisualPickerOption>: View {
                      font = .title3
                   }
                }
-               .padding(Platform.value(default: 12, mac: 8))
+               .padding(.vertical, PickerGridLayout.cellPadding)
+               .padding(.horizontal, PickerGridLayout.glyphInset)
+               .frame(maxWidth: .infinity)
                #if os(visionOS)
                   .contentShape(.hoverEffect, .rect(cornerRadius: 12))
                   .hoverEffect()
