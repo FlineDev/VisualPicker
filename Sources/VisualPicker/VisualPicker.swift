@@ -68,34 +68,9 @@ public struct VisualPicker<Option: VisualPickerOption>: View {
 
    /// The row with the title and the selection, which opens the searchable grid when tapped.
    public var body: some View {
-      Button {
+      PickerRow(title: self.title, selection: self.selection) {
          self.presentation.open()
-      } label: {
-         ZStack {
-            HStack {
-               Text(self.title)
-                  .foregroundStyle(Platform.value(default: .primary, mac: .secondary))
-
-               Spacer()
-
-               HStack {
-                  if let selection {
-                     selection.view.scaleEffect(0.75)
-                  } else {
-                     Self.noSelectionText
-                  }
-
-                  Image(systemName: "chevron.right")
-                     .font(.system(size: 13.5).weight(.semibold))
-                     .opacity(0.55)
-               }
-               .foregroundStyle(.secondary)
-            }
-
-            Color.gray.opacity(0.001)
-         }
       }
-      .buttonStyle(.plain)
       .navigationDestination(isPresented: self.$presentation.isPresented) {
          let filteredOptions = self.filteredOptions
 
@@ -104,37 +79,25 @@ public struct VisualPicker<Option: VisualPickerOption>: View {
                ContentUnavailableView.search(text: self.presentation.searchText)
                   .frame(maxHeight: .infinity, alignment: .center)
             } else {
-               ScrollView {
-                  LazyVGrid(columns: [GridItem(.adaptive(minimum: Platform.value(default: 44, mac: 38, vision: 60)))]) {
-                     ForEach(filteredOptions) { option in
-                        let isSelected = Self.isSelected(option, selection: self.selection)
-
-                        Button {
-                           self.selection = option
-                           self.presentation.close()
-                        } label: {
-                           ZStack {
-                              option.view
-                                 .padding(Platform.value(default: 12, mac: 8))
-                                 #if os(visionOS)
-                                    .contentShape(.hoverEffect, .rect(cornerRadius: 12))
-                                    .hoverEffect()
-                                 #endif
-
-                              Color.gray.opacity(0.001)
+               ScrollViewReader { proxy in
+                  ScrollView {
+                     LazyVGrid(columns: [GridItem(.adaptive(minimum: Platform.value(default: 44, mac: 38, vision: 60)))]) {
+                        ForEach(filteredOptions) { option in
+                           PickerGridCell(option: option, isSelected: Self.isSelected(option, selection: self.selection)) {
+                              self.selection = option
+                              self.presentation.close()
                            }
-                           .background {
-                              if isSelected {
-                                 SelectionMarker()
-                              }
-                           }
+                           .id(option.id)
                         }
-                        .buttonStyle(.plain)
-                        .accessibilityAddTraits(isSelected ? .isSelected : [])
+                     }
+                  }
+                  .contentMargins(.horizontal, Platform.value(default: 10, vision: 25), for: .scrollContent)
+                  .onAppear {
+                     if let target = Self.initialScrollTarget(in: filteredOptions, selection: self.selection) {
+                        proxy.scrollTo(target, anchor: .center)
                      }
                   }
                }
-               .contentMargins(.horizontal, Platform.value(default: 10, vision: 25), for: .scrollContent)
             }
          }
          .navigationTitle(self.title)
@@ -153,6 +116,87 @@ extension VisualPicker {
    /// Whether the option is the current selection, which the grid marks.
    nonisolated static func isSelected(_ option: Option, selection: Option?) -> Bool {
       selection.map { $0.id == option.id } ?? false
+   }
+
+   /// The option the grid scrolls to when it appears: the selection, if the grid shows it.
+   nonisolated static func initialScrollTarget(in options: [Option], selection: Option?) -> Option.ID? {
+      guard let selection, options.contains(where: { $0.id == selection.id }) else { return nil }
+      return selection.id
+   }
+}
+
+/// The form row: the title and the current selection, or the "None" label. Tapping it opens the grid.
+///
+/// The selection view follows the font of the environment, so `.font(_:)` on the picker changes the row.
+struct PickerRow<Option: VisualPickerOption>: View {
+   let title: LocalizedStringKey
+   let selection: Option?
+   let open: () -> Void
+
+   var body: some View {
+      Button(action: self.open) {
+         ZStack {
+            HStack {
+               Text(self.title)
+                  .foregroundStyle(Platform.value(default: .primary, mac: .secondary))
+
+               Spacer()
+
+               HStack {
+                  if let selection = self.selection {
+                     selection.view.scaleEffect(0.75)
+                  } else {
+                     VisualPicker<Option>.noSelectionText
+                  }
+
+                  Image(systemName: "chevron.right")
+                     .font(.system(size: 13.5).weight(.semibold))
+                     .opacity(0.55)
+               }
+               .foregroundStyle(.secondary)
+            }
+
+            Color.gray.opacity(0.001)
+         }
+      }
+      .buttonStyle(.plain)
+   }
+}
+
+/// One option in the grid: the option view, the selection marker and the tap that picks the option.
+///
+/// Catalog options (SF Symbols and emoji) always use `.title3` here, so an app font never resizes or clips them in the
+/// fixed grid columns. Custom options keep the font of the environment.
+struct PickerGridCell<Option: VisualPickerOption>: View {
+   let option: Option
+   let isSelected: Bool
+   let pick: () -> Void
+
+   var body: some View {
+      Button(action: self.pick) {
+         ZStack {
+            self.option.view
+               .transformEnvironment(\.font) { font in
+                  if Option.self is any CatalogOption.Type {
+                     font = .title3
+                  }
+               }
+               .padding(Platform.value(default: 12, mac: 8))
+               #if os(visionOS)
+                  .contentShape(.hoverEffect, .rect(cornerRadius: 12))
+                  .hoverEffect()
+               #endif
+
+            Color.gray.opacity(0.001)
+         }
+         .background {
+            if self.isSelected {
+               SelectionMarker()
+            }
+         }
+      }
+      .buttonStyle(.plain)
+      .accessibilityAddTraits(self.isSelected ? .isSelected : [])
    }
 }
 

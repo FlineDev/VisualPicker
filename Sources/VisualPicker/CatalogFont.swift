@@ -1,8 +1,15 @@
 import SwiftUI
 
+/// An option from a bundled catalog, which the picker grid always shows in `.title3`.
+protocol CatalogOption: VisualPickerOption {}
+
+extension VisualSet.SFSymbol: CatalogOption {}
+extension VisualSet.Emoji: CatalogOption {}
+
 /// Shows a catalog option in the font of the environment, or in `.title3` when the environment sets no font.
 ///
-/// The fallback keeps the grid cells large by default, while `.font(_:)` around an option view still changes its size.
+/// `.font(_:)` around an option view changes its size, for example in the picker row or a detail view. The picker grid
+/// sets `.title3` itself, see `PickerGridCell`.
 struct CatalogFont: ViewModifier {
    @Environment(\.font) private var font
 

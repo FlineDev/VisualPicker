@@ -261,7 +261,8 @@ extension VisualSet.SFSymbol: VisualPickerOption {
    /// A SwiftUI view that displays the SF Symbol in the font of the environment, or in `.title3` when the environment sets
    /// no font. Apply `.font(_:)` to show it larger or smaller, for example in a detail view.
    ///
-   /// - Note: A ``/VisualPicker/VisualPicker`` shows this view in its row and grid.
+   /// - Note: A ``/VisualPicker/VisualPicker`` shows this view in its row, which follows the font of the environment,
+   ///   and in its grid, which always uses `.title3` so the options fit the grid columns.
    ///
    /// Example:
    /// ```

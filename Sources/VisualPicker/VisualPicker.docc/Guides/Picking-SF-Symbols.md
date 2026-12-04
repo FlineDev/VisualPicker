@@ -40,7 +40,7 @@ VisualSet.SFSymbol.allCases.filtered(by: "weather")  // [.cloud, .cloudDrizzle, 
 
 ### Showing a Symbol
 
-``VisualSet/SFSymbol/view`` shows the symbol as an image in the font of the environment, or in `title3` when the environment sets no font. Apply `.font(_:)` to change its size. You can also use the raw value with `Image(systemName:)` or `Label(_:systemImage:)`:
+``VisualSet/SFSymbol/view`` shows the symbol as an image in the font of the environment, or in `title3` when the environment sets no font. Apply `.font(_:)` to change its size. A ``VisualPicker`` row follows the app font too; its grid always shows catalog options in `title3`, so an app font never resizes or clips them. You can also use the raw value with `Image(systemName:)` or `Label(_:systemImage:)`:
 
 ```swift
 Image(systemName: symbol.rawValue)
