@@ -11,7 +11,7 @@
 | Search field on iOS | The grid opens on iOS | The search field shows below the title at once, without pulling the grid down | – (placement only, checked in the QA recheck) |
 | Current selection | The grid shows the selected option | The option sits on an accent-tinted rounded background with an accent border, and VoiceOver reads it as selected | `PickerBehaviorTests.gridMarksOnlyTheSelectedOption`, `PickerBehaviorTests.gridCellDrawsTheSelectionMarker` (VoiceOver trait checked in the QA recheck) |
 | Picking | The user taps an option | The selection changes and the grid closes | – |
-| App font on catalog options | The app applies `.font(_:)` around a symbol or emoji view, or around the picker row | The view and the row use that font | `PickerBehaviorTests.catalogOptionsFollowTheEnvironmentFont` |
+| App font on catalog options | The app applies `.font(_:)` around a symbol or emoji view, or around the picker row | The view and the row use that font | `PickerBehaviorTests.catalogOptionsFollowTheEnvironmentFont` (the view only; the row is checked in the QA recheck) |
 | App font in the grid | The app font reaches the grid, for example set on the `NavigationStack` | Symbols and emoji stay at `.title3`, so the fixed grid columns never clip them; custom options follow the app font | `PickerBehaviorTests.gridKeepsCatalogOptionsAtTitle3UnderAnAppFont`, `PickerBehaviorTests.gridLetsCustomOptionsFollowTheAppFont` |
 | No app font | No font is set in the environment | Symbols and emoji use `.title3` | `PickerBehaviorTests.catalogOptionsUseTitle3WithoutAnEnvironmentFont` |
 
