@@ -140,6 +140,8 @@ public struct VisualPicker<Option: VisualPickerOption>: View {
          .navigationTitle(self.title)
          #if os(macOS) || os(tvOS)
             .searchable(text: self.$presentation.searchText)
+         #elseif os(iOS)
+            .searchable(text: self.$presentation.searchText, placement: .navigationBarDrawer(displayMode: .always))
          #else
             .searchable(text: self.$presentation.searchText, placement: .navigationBarDrawer)
          #endif
