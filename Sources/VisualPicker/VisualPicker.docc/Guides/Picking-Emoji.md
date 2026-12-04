@@ -38,7 +38,7 @@ VisualSet.Emoji.grinningFace.searchTerms  // ["grinning", "face", "face", "smile
 
 ### Showing an Emoji
 
-``VisualSet/Emoji/view`` shows the emoji as text in the `title3` font, the size the grid uses. Elsewhere, use the raw value in a `Text` with any font you like:
+``VisualSet/Emoji/view`` shows the emoji as text in the font of the environment, or in `title3` when the environment sets no font. Apply `.font(_:)` to change its size. You can also use the raw value in a `Text`:
 
 ```swift
 Text(emoji.rawValue)
