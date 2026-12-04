@@ -7,21 +7,21 @@
 Let people choose one visual item by searching the words they use to describe it. VisualPicker supplies a searchable SwiftUI grid for collections such as app icons, avatars, and media thumbnails. Use the bundled SF Symbols and emoji or provide your own tiles and keywords.
 
 <p>
-  <img src="https://raw.githubusercontent.com/FlineDev/VisualPicker/main/Images/SFSymbolPicker.gif" width="49%" alt="Picking an SF Symbol: the German search kreisdiag finds the pie chart, an unknown word shows no results, and the chosen symbol appears in the form" />
-  <img src="https://raw.githubusercontent.com/FlineDev/VisualPicker/main/Images/EmojiPicker.gif" width="49%" alt="Picking an emoji: the German search weltraum finds the rocket, an unknown word shows no results, and the chosen emoji appears in the form" />
+  <img src="https://raw.githubusercontent.com/FlineDev/VisualPicker/main/Images/SFSymbolPicker.gif" width="49%" alt="Picking an SF Symbol: the search pie finds the pie chart, an unknown word shows no results, the chosen symbol appears in the form and is marked when the grid opens again" />
+  <img src="https://raw.githubusercontent.com/FlineDev/VisualPicker/main/Images/EmojiPicker.gif" width="49%" alt="Picking an emoji: the search space finds the rocket, an unknown word shows no results, the chosen emoji appears in the form and is marked when the grid opens again" />
 </p>
 
 ## Screenshots
 
-The grid follows the system appearance. The search matches the words people use in their language, here German `pfeil` (arrow):
+The grid follows the system appearance. Here the search `arrow` shows only arrow symbols:
 
 <p>
   <img src="https://raw.githubusercontent.com/FlineDev/VisualPicker/main/Images/GridLight.webp" width="32%" alt="The SF Symbols grid in light mode" />
   <img src="https://raw.githubusercontent.com/FlineDev/VisualPicker/main/Images/GridDark.webp" width="32%" alt="The SF Symbols grid in dark mode" />
 </p>
 <p>
-  <img src="https://raw.githubusercontent.com/FlineDev/VisualPicker/main/Images/SearchLight.webp" width="32%" alt="The German search pfeil shows only arrow symbols, light mode" />
-  <img src="https://raw.githubusercontent.com/FlineDev/VisualPicker/main/Images/SearchDark.webp" width="32%" alt="The German search pfeil shows only arrow symbols, dark mode" />
+  <img src="https://raw.githubusercontent.com/FlineDev/VisualPicker/main/Images/SearchLight.webp" width="32%" alt="The search arrow shows only arrow symbols, light mode" />
+  <img src="https://raw.githubusercontent.com/FlineDev/VisualPicker/main/Images/SearchDark.webp" width="32%" alt="The search arrow shows only arrow symbols, dark mode" />
 </p>
 
 ## Getting Started
@@ -53,7 +53,7 @@ The package has no external dependencies. It requires Swift 6.4 and supports iOS
 
 ## Built-in Catalogs
 
-The package includes 238 SF Symbols, 1,868 emoji, and search keywords for 55 Apple iOS system-language variants. Search uses the SwiftUI environment locale and includes English terms. For example, German `kreisdiag` finds the pie chart, Japanese `ねこ` finds the cat face, and European Portuguese `autocarro` finds the bus.
+The package includes 238 SF Symbols, 1,868 emoji, and search keywords for 55 Apple iOS system-language variants. Search uses the SwiftUI environment locale and includes English terms. For example, `pie` finds the pie chart and `rocket` finds 🚀. The search understands the words people use in more than 50 languages.
 
 Both catalog types are `Codable`. A symbol's raw value is its system image name. An emoji's raw value is the emoji string. Pass an array such as `[VisualSet.SFSymbol.star, .heart]` to offer a subset.
 
