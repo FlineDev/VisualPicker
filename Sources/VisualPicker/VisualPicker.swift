@@ -149,7 +149,7 @@ public struct VisualPicker<Option: VisualPickerOption>: View {
 
 extension VisualPicker {
    /// Whether the option is the current selection, which the grid marks.
-   static func isSelected(_ option: Option, selection: Option?) -> Bool {
+   nonisolated static func isSelected(_ option: Option, selection: Option?) -> Bool {
       selection.map { $0.id == option.id } ?? false
    }
 }
