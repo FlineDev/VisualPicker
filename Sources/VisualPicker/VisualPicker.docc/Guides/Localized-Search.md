@@ -30,7 +30,7 @@ let results = VisualSet.SFSymbol.allCases.filtered(by: "weather")
 
 ``/VisualPicker/VisualPicker`` passes the locale of the SwiftUI environment, so the search follows the app's language, also when you set the locale for a part of your app with `.environment(\.locale, …)`. Outside a view, `matches(searchText:locale:)` and `filtered(by:locale:)` use the current locale unless you pass one.
 
-Built-in ``VisualSet/SFSymbol`` and ``VisualSet/Emoji`` options have search terms for all 55 iOS system languages. The search always includes English. Locales such as `en-CA` and `en-PH` use the base English keywords. It uses regional overrides where available, with terms from the base language for entries without an override. If an emoji has no local keywords, it remains searchable in English.
+Built-in ``VisualSet/SFSymbol`` and ``VisualSet/Emoji`` options have search terms for all iOS system languages: 46 languages (55 locales including regional variants). The search always includes English. Locales such as `en-CA` and `en-PH` use the base English keywords. It uses regional overrides where available, with terms from the base language for entries without an override. If an emoji has no local keywords, it remains searchable in English.
 
 ```swift
 VisualSet.SFSymbol.chartPie.matches(searchText: "kreisdiag", locale: Locale(identifier: "de")) // true
