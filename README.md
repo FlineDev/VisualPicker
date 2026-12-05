@@ -13,20 +13,20 @@ Let people choose one visual item by searching the words they use to describe it
 
 ## Screenshots
 
-The grid follows the system appearance. Here the search `arrow` shows only arrow symbols:
+The grid follows the system appearance. Here the search `arrow` narrows it to the matching symbols:
 
 <p>
   <img src="https://raw.githubusercontent.com/FlineDev/VisualPicker/main/Images/GridLight.webp" width="32%" alt="The SF Symbols grid in light mode" />
   <img src="https://raw.githubusercontent.com/FlineDev/VisualPicker/main/Images/GridDark.webp" width="32%" alt="The SF Symbols grid in dark mode" />
 </p>
 <p>
-  <img src="https://raw.githubusercontent.com/FlineDev/VisualPicker/main/Images/SearchLight.webp" width="32%" alt="The search arrow shows only arrow symbols, light mode" />
-  <img src="https://raw.githubusercontent.com/FlineDev/VisualPicker/main/Images/SearchDark.webp" width="32%" alt="The search arrow shows only arrow symbols, dark mode" />
+  <img src="https://raw.githubusercontent.com/FlineDev/VisualPicker/main/Images/SearchLight.webp" width="32%" alt="The search arrow narrows the grid to matching symbols, mostly arrows, light mode" />
+  <img src="https://raw.githubusercontent.com/FlineDev/VisualPicker/main/Images/SearchDark.webp" width="32%" alt="The search arrow narrows the grid to matching symbols, mostly arrows, dark mode" />
 </p>
 
 ## Getting Started
 
-Add [VisualPicker](https://github.com/FlineDev/VisualPicker) as a Swift package. To test a private candidate, use `git@github.com:FlineDev/VisualPicker.git` and pin the revision you want to test. Add the `VisualPicker` product from the `visualpicker` package to your target. Place the picker inside a `NavigationStack`:
+Add [VisualPicker](https://github.com/FlineDev/VisualPicker) as a Swift package. Add the `VisualPicker` product from the `visualpicker` package to your target. Place the picker inside a `NavigationStack`:
 
 ```swift
 import SwiftUI
@@ -53,7 +53,7 @@ The package has no external dependencies. It requires Swift 6.4 and supports iOS
 
 ## Built-in Catalogs
 
-The package includes 238 SF Symbols, 1,868 emoji, and search keywords for 55 Apple iOS system-language variants. Search uses the SwiftUI environment locale and includes English terms. For example, `pie` finds the pie chart and `rocket` finds 🚀. The search understands the words people use in more than 50 languages.
+The package includes 238 SF Symbols, 1,868 emoji, and search keywords for 55 Apple iOS system-language variants. Search uses the SwiftUI environment locale and includes English terms. For example, `pie` finds the pie chart and `rocket` finds 🚀. These variants cover 46 languages, so people can search with their own words.
 
 Both catalog types are `Codable`. A symbol's raw value is its system image name. An emoji's raw value is the emoji string. Pass an array such as `[VisualSet.SFSymbol.star, .heart]` to offer a subset.
 
