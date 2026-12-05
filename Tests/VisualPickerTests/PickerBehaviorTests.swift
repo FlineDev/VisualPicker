@@ -48,6 +48,18 @@ struct PickerBehaviorTests {
       #expect(Grid.initialPosition(in: [.airplane], selection: last).viewID == nil)
    }
 
+   /// Without a selection the grid starts at its natural top-leading offset. A programmatic scroll to the top edge,
+   /// combined with the centre anchor of the grid's scroll position, shifted the grid 10 pt to the left.
+   @Test
+   func gridWithoutSelectionStartsUnscrolled() {
+      typealias Grid = PickerGrid<VisualSet.SFSymbol>
+      let position = Grid.initialPosition(in: VisualSet.SFSymbol.allCases, selection: nil)
+
+      #expect(position.edge == nil)
+      #expect(position.point == nil)
+      #expect(position.viewID == nil)
+   }
+
    /// Larger text gives wider columns, so fewer of them fit on the screen.
    @Test
    func gridColumnsGrowWithTheTextSize() {

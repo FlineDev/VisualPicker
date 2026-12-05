@@ -161,10 +161,13 @@ struct PickerGrid<Option: VisualPickerOption>: View {
       return selection.id
    }
 
-   /// The scroll position the grid opens at: the selection in the middle, or the top without one.
+   /// The scroll position the grid opens at: the selection in the middle, or the unscrolled top without one.
+   ///
+   /// Without a selection the position stays empty. Scrolling to the top edge would apply the centre anchor of
+   /// `scrollPosition(_:anchor:)` to the horizontal axis as well and shift the grid sideways by its padding.
    nonisolated static func initialPosition(in options: [Option], selection: Option?) -> ScrollPosition {
       guard let target = self.initialScrollTarget(in: options, selection: selection) else {
-         return ScrollPosition(idType: PickerScrollID.self, edge: .top)
+         return ScrollPosition(idType: PickerScrollID.self)
       }
       return ScrollPosition(id: PickerScrollID(target), anchor: .center)
    }
