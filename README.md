@@ -8,7 +8,7 @@ Let people choose one visual item by searching the words they use to describe it
 
 <p>
   <img src="https://raw.githubusercontent.com/FlineDev/VisualPicker/main/Images/SFSymbolPicker.gif" width="49%" alt="Picking an SF Symbol: the search pie finds the pie chart, an unknown word shows no results, the chosen symbol appears in the form and is marked when the grid opens again" />
-  <img src="https://raw.githubusercontent.com/FlineDev/VisualPicker/main/Images/EmojiPicker.gif" width="49%" alt="Picking an emoji: the search space finds the rocket, an unknown word shows no results, the chosen emoji appears in the form and is marked when the grid opens again" />
+  <img src="https://raw.githubusercontent.com/FlineDev/VisualPicker/main/Images/EmojiPicker.gif" width="49%" alt="Picking an emoji: the search space finds the rocket, an unknown word shows no results, the chosen emoji appears in the form, and the grid opens again scrolled to the marked rocket" />
 </p>
 
 ## Screenshots
