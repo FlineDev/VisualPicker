@@ -117,6 +117,9 @@ struct PickerGrid<Option: VisualPickerOption>: View {
    /// The point size of `.title3` at the current Dynamic Type size, the font of catalog options in the grid.
    @ScaledMetric(relativeTo: .title3) private var glyphSize = PickerGridLayout.title3PointSize
 
+   /// Whether the options are SF Symbols or emoji, whose cells all share one height.
+   private let showsCatalog = Option.self is any CatalogOption.Type
+
    init(options: [Option], selection: Option?, pick: @escaping (Option) -> Void) {
       self.options = options
       self.selection = selection
@@ -125,13 +128,15 @@ struct PickerGrid<Option: VisualPickerOption>: View {
    }
 
    var body: some View {
-      ScrollView {
+      let cellHeight = self.showsCatalog ? PickerGridLayout.cellHeight(glyphSize: self.glyphSize) : nil
+
+      return ScrollView {
          LazyVGrid(columns: [GridItem(.adaptive(minimum: PickerGridLayout.minimumColumnWidth(glyphSize: self.glyphSize)))]) {
             ForEach(self.options) { option in
                PickerGridCell(
                   option: option,
                   isSelected: VisualPicker<Option>.isSelected(option, selection: self.selection),
-                  height: Option.self is any CatalogOption.Type ? PickerGridLayout.cellHeight(glyphSize: self.glyphSize) : nil,
+                  height: cellHeight,
                ) {
                   self.pick(option)
                }

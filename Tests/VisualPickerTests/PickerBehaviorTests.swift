@@ -70,7 +70,8 @@ struct PickerBehaviorTests {
       #expect(largest > standard * 2)
    }
 
-   /// Catalog cells share one height, so the lazy grid can place rows it has not laid out yet exactly.
+   /// Catalog cells share one height, so the lazy grid can place rows it has not laid out yet exactly. That height
+   /// holds every option: a few tall symbols may reach into the padding, but at most half of it.
    @MainActor
    @Test
    func catalogCellsShareOneHeight() throws {
@@ -78,13 +79,21 @@ struct PickerBehaviorTests {
       let symbols: [VisualSet.SFSymbol] = [.airplane, .hands, .person3, .wrench]
       let emoji: [VisualSet.Emoji] = [.airplane, .thirdPlaceMedal]
       var heights: Set<CGFloat> = []
+      var tooTall: [String] = []
+      func check(_ cell: PickerGridCell<some VisualPickerOption>, name: String) throws {
+         heights.insert(try #require(renderedSize(of: cell)).height)
+         let natural = try #require(renderedSize(of: PickerGridCell(option: cell.option, isSelected: false, height: nil) {})).height
+         let glyph = natural - 2 * PickerGridLayout.cellPadding
+         if glyph > height - PickerGridLayout.cellPadding { tooTall.append("\(name) \(glyph)") }
+      }
       for symbol in symbols {
-         heights.insert(try #require(renderedSize(of: PickerGridCell(option: symbol, isSelected: false, height: height) {})).height)
+         try check(PickerGridCell(option: symbol, isSelected: false, height: height) {}, name: symbol.rawValue)
       }
       for emoji in emoji {
-         heights.insert(try #require(renderedSize(of: PickerGridCell(option: emoji, isSelected: false, height: height) {})).height)
+         try check(PickerGridCell(option: emoji, isSelected: false, height: height) {}, name: emoji.rawValue)
       }
       #expect(heights.count == 1)
+      #expect(tooTall.isEmpty, "more than half into the padding of the cell height \(height): \(tooTall)")
    }
 
    /// Every catalog option fits the grid column from the default text size up to the largest
