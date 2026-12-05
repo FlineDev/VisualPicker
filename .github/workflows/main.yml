@@ -42,3 +42,15 @@ jobs:
 
       - name: Test keyword generator
         run: swift test --package-path Tools/KeywordGenerator
+
+  build-demo:
+    runs-on: xcode-27
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select Xcode 27.2
+        run: sudo xcode-select -s /Applications/Xcode_27.2.app
+
+      - name: Build demo app
+        run: xcodebuild -project Demo/VisualPickerDemo.xcodeproj -scheme VisualPickerDemo -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build

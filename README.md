@@ -49,6 +49,8 @@ struct CategoryForm: View {
 
 Tapping a row opens the grid with the search field already visible. Picking a tile updates the optional selection and returns to the form. When the grid opens again, it marks the current selection. Clearing the search restores the full collection.
 
+To try it first, open `Demo/VisualPickerDemo.xcodeproj` and run the demo app. It shows the symbol, emoji and a custom fruit picker.
+
 The package has no external dependencies. It requires Swift 6.4 and supports iOS 18, macOS 15, tvOS 18, visionOS 2, and watchOS 11 or later.
 
 ## Built-in Catalogs
