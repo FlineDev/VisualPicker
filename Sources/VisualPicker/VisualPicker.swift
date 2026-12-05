@@ -149,8 +149,8 @@ struct PickerGrid<Option: VisualPickerOption>: View {
          // grid out once more. Scrolling to the selection again after that corrects any remaining offset, unless the
          // user has already scrolled.
          guard let target = Self.initialScrollTarget(in: self.options, selection: self.selection) else { return }
-         try? await Task.sleep(for: .milliseconds(400))
-         guard !self.position.isPositionedByUser else { return }
+         // A cancelled sleep means the grid is already closing, so it must not scroll.
+         guard (try? await Task.sleep(for: .milliseconds(400))) != nil, !self.position.isPositionedByUser else { return }
          self.position.scrollTo(id: PickerScrollID(target), anchor: .center)
       }
    }
