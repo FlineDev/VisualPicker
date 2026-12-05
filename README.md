@@ -47,13 +47,13 @@ struct CategoryForm: View {
 }
 ```
 
-Tapping a row opens the grid. Picking a tile updates the optional selection and returns to the form. Clearing the search restores the full collection.
+Tapping a row opens the grid with the search field already visible. Picking a tile updates the optional selection and returns to the form. When the grid opens again, it marks the current selection. Clearing the search restores the full collection.
 
 The package has no external dependencies. It requires Swift 6.4 and supports iOS 18, macOS 15, tvOS 18, visionOS 2, and watchOS 11 or later.
 
 ## Built-in Catalogs
 
-The package includes 238 SF Symbols, 1,868 emoji, and search keywords for 55 Apple iOS system-language variants. Search uses the SwiftUI environment locale and includes English terms. For example, `pie` finds the pie chart and `rocket` finds 🚀. These variants cover 46 languages, so people can search with their own words.
+The package includes 238 SF Symbols, 1,868 emoji, and search keywords for 46 languages (55 locales including regional variants), the system languages of iOS. Search uses the SwiftUI environment locale and includes English terms. For example, `pie` finds the pie chart and `rocket` finds 🚀. People can search with their own words in each of these languages.
 
 Both catalog types are `Codable`. A symbol's raw value is its system image name. An emoji's raw value is the emoji string. Pass an array such as `[VisualSet.SFSymbol.star, .heart]` to offer a subset.
 
