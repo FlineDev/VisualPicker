@@ -1,4 +1,4 @@
-<img src="https://raw.githubusercontent.com/FlineDev/VisualPicker/main/Images/VisualPicker.png" width="256" />
+<img src="Images/VisualPicker-Header.png" width="380" alt="VisualPicker" />
 
 [![](https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2FFlineDev%2FVisualPicker%2Fbadge%3Ftype%3Dplatforms)](https://swiftpackageindex.com/FlineDev/VisualPicker)
 
@@ -7,21 +7,8 @@
 Let people choose one visual item by searching the words they use to describe it. VisualPicker supplies a searchable SwiftUI grid for collections such as app icons, avatars, and media thumbnails. Use the bundled SF Symbols and emoji or provide your own tiles and keywords.
 
 <p>
-  <img src="https://raw.githubusercontent.com/FlineDev/VisualPicker/main/Images/SFSymbolPicker.gif" width="49%" alt="Picking an SF Symbol: the search pie finds the pie chart, an unknown word shows no results, the chosen symbol appears in the form and is marked when the grid opens again" />
-  <img src="https://raw.githubusercontent.com/FlineDev/VisualPicker/main/Images/EmojiPicker.gif" width="49%" alt="Picking an emoji: the search space finds the rocket, an unknown word shows no results, the chosen emoji appears in the form, and the grid opens again scrolled to the marked rocket" />
-</p>
-
-## Screenshots
-
-The grid follows the system appearance. Here the search `arrow` narrows it to the matching symbols:
-
-<p>
-  <img src="https://raw.githubusercontent.com/FlineDev/VisualPicker/main/Images/GridLight.webp" width="32%" alt="The SF Symbols grid in light mode" />
-  <img src="https://raw.githubusercontent.com/FlineDev/VisualPicker/main/Images/GridDark.webp" width="32%" alt="The SF Symbols grid in dark mode" />
-</p>
-<p>
-  <img src="https://raw.githubusercontent.com/FlineDev/VisualPicker/main/Images/SearchLight.webp" width="32%" alt="The search arrow narrows the grid to matching symbols, mostly arrows, light mode" />
-  <img src="https://raw.githubusercontent.com/FlineDev/VisualPicker/main/Images/SearchDark.webp" width="32%" alt="The search arrow narrows the grid to matching symbols, mostly arrows, dark mode" />
+  <img src="Images/SFSymbolPicker.gif" width="49%" alt="SF Symbols in light mode: search for arrow and heart, choose the heart, then reopen the picker to see the selected symbol marked" />
+  <img src="Images/EmojiPicker.gif" width="49%" alt="Emoji in dark mode: search for pizza and space, choose the rocket, then reopen the picker to see the selected emoji marked" />
 </p>
 
 ## Getting Started
