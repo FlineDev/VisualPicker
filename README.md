@@ -13,7 +13,7 @@ Let people choose one visual item by searching the words they use to describe it
 
 ## Getting Started
 
-Add [VisualPicker](https://github.com/FlineDev/VisualPicker) as a Swift package. Add the `VisualPicker` product from the `visualpicker` package to your target. Place the picker inside a `NavigationStack`:
+Add VisualPicker as a Swift package. Add the `VisualPicker` product from the `visualpicker` package to your target. Place the picker inside a `NavigationStack`:
 
 ```swift
 import SwiftUI
@@ -72,11 +72,7 @@ Each query word matches the start of a term. Search ignores case, accents, and c
 
 ## Documentation
 
-Learn how to make the most of VisualPicker by reading the guides inside the documentation:
-
-[📖 Open VisualPicker Documentation](https://swiftpackageindex.com/FlineDev/VisualPicker/documentation/visualpicker)
-
-The same guides live in this repository as [DocC articles](Sources/VisualPicker/VisualPicker.docc/Guides). They cover setup, the catalogs, localized search, and custom options. See the [keyword generator](Tools/KeywordGenerator/README.md) to update the bundled search terms.
+The [DocC guides](Sources/VisualPicker/VisualPicker.docc/Guides) cover setup, the catalogs, localized search, and custom options. See the [keyword generator](Tools/KeywordGenerator/README.md) to update the bundled search terms.
 
 ## License
 
